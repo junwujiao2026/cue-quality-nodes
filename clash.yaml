@@ -1,11 +1,351 @@
-# Clash / Mihomo 订阅 - 600 个安全节点，每 12 小时由 GitHub Action 自动更新
+# Clash / Mihomo 订阅 - 600 个安全节点，2026-12-05 生成，每 12 小时更新
 # 安全筛查：已排除关闭证书校验 / unsafe / security=none 的节点，清单见 REDLIST.md
+# 来源：Au1rxx/free-vpn-subscriptions + free18/v2ray，去重后分层取 200 个，安全筛查后只留安全节点进正式订阅
 port: 7890
 socks-port: 7891
 allow-lan: false
 mode: rule
 log-level: info
 proxies:
+- name: shadowsocks-1959049524
+  type: ss
+  server: 169.197.142.68
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-2059002724
+  type: ss
+  server: 67.220.73.247
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: DGjtV63aPW3E
+- name: shadowsocks-1959112349
+  type: ss
+  server: 149.40.57.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1875129452
+  type: ss
+  server: 95.215.201.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1827146667
+  type: ss
+  server: 173.244.56.9
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+- name: shadowsocks-1875022941
+  type: ss
+  server: 193.151.160.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959070401
+  type: ss
+  server: 38.91.107.57
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1875022992
+  type: ss
+  server: 185.215.132.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1875022976
+  type: ss
+  server: 185.176.206.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959047522
+  type: ss
+  server: 38.143.66.146
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959019486
+  type: ss
+  server: 38.64.138.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959070404
+  type: ss
+  server: 172.111.36.123
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959050522
+  type: ss
+  server: 169.197.140.247
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1958949310
+  type: ss
+  server: 38.22.17.129
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959048522
+  type: ss
+  server: 38.91.107.19
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959022485
+  type: ss
+  server: 38.22.17.219
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959049522
+  type: ss
+  server: 38.121.43.231
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1827146277
+  type: ss
+  server: 193.29.139.235
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: shadowsocks-1959047520
+  type: ss
+  server: 142.202.51.22
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-2074020386
+  type: ss
+  server: 108.181.9.202
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: G5p6ww4o67HB
+- name: shadowsocks-2077042400
+  type: ss
+  server: 198.46.171.187
+  port: 23331
+  cipher: chacha20-ietf-poly1305
+  password: A6034C4106C14A54EBB79A3F9B843297
+- name: shadowsocks-1875023016
+  type: ss
+  server: 185.230.230.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959023479
+  type: ss
+  server: 66.163.125.120
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959069396
+  type: ss
+  server: 38.91.107.188
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1827147700
+  type: ss
+  server: 138.199.42.68
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+- name: shadowsocks-1959047521
+  type: ss
+  server: 38.121.43.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959071401
+  type: ss
+  server: 79.137.99.183
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1827146375
+  type: ss
+  server: 173.244.56.6
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+- name: shadowsocks-1959021485
+  type: ss
+  server: 137.184.89.151
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-2066778717
+  type: ss
+  server: 108.181.88.2
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 6yzcGxLalx0T
+- name: shadowsocks-2072360305
+  type: ss
+  server: 108.181.133.138
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: H12pAAJYL
+- name: shadowsocks-1959071399
+  type: ss
+  server: 84.20.27.183
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1827146314
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: shadowsocks-1959048527
+  type: ss
+  server: 38.114.120.221
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1830344687
+  type: ss
+  server: 178.83.185.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: shadowsocks-1827146500
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: shadowsocks-1827146852
+  type: ss
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+- name: shadowsocks-1875022945
+  type: ss
+  server: 45.86.51.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1853341677
+  type: ss
+  server: 15.204.247.244
+  port: 443
+  cipher: aes-256-gcm
+  password: pKEW8JPByTVTLtM
+- name: shadowsocks-1959023481
+  type: ss
+  server: 162.251.62.31
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1957196934
+  type: ss
+  server: 38.107.226.140
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1959049527
+  type: ss
+  server: 38.109.228.110
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1958985778
+  type: ss
+  server: 151.241.19.29
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-2079514827
+  type: ss
+  server: 62.210.101.87
+  port: 19327
+  cipher: aes-128-gcm
+  password: RA8GRAWvNldIys+CmDluhEdSZKSFk0IQ
+- name: shadowsocks-1827146437
+  type: ss
+  server: 82.38.31.213
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+- name: shadowsocks-1827146202
+  type: ss
+  server: 82.38.31.46
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: shadowsocks-1875023024
+  type: ss
+  server: 193.151.163.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: shadowsocks-1827146684
+  type: ss
+  server: 82.38.31.49
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: _英国
+  type: ss
+  server: 82.38.31.165
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: vmess-050
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  servername: jp01.a0a.xyz
+  network: tcp
+- name: vmess-051
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  servername: /?telegram---safewebsbot
+  network: tcp
+- name: vmess-052
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  servername: 23.162.200.198
+  network: tcp
+- name: vmess-053
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  servername: 67.220.85.46
+  network: tcp
+- name: vmess-054
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  servername: 67.220.95.3
+  network: tcp
 - name: vless-2097913302
   type: vless
   server: 139.162.91.235
@@ -1124,19 +1464,6 @@ proxies:
     fingerprint: firefox
   fingerprint: firefox
   network: tcp
-- name: vless-1920446029
-  type: vless
-  server: 23.191.200.207
-  port: 443
-  uuid: 937cd35b-adf9-4205-962a-b856d551258e
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    servername: dl.google.com
-    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
-    fingerprint: firefox
-  fingerprint: firefox
-  network: tcp
 - name: vless-2092695289
   type: vless
   server: 38.91.106.247
@@ -1601,19 +1928,6 @@ proxies:
     fingerprint: firefox
   fingerprint: firefox
   network: grpc
-- name: vless-1955232468
-  type: vless
-  server: 23.191.200.207
-  port: 443
-  uuid: 802b117e-0615-4a78-b1ef-9ca97232fc1a
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    servername: dl.google.com
-    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
-    fingerprint: firefox
-  fingerprint: firefox
-  network: tcp
 - name: vless-1853341334
   type: vless
   server: 62.210.91.2
@@ -3825,20 +4139,6 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: _台湾 2
-  type: vless
-  server: free.fugui.lol
-  port: 47396
-  uuid: 36edddde-95f7-4f30-966e-6c19c737ef55
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    servername: swdist.apple.com
-    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
-    short-id: fa514b83
-    fingerprint: ios
-  fingerprint: ios
-  network: tcp
 - name: _马来西亚
   type: vless
   server: 104.233.251.198
@@ -3991,34 +4291,6 @@ proxies:
   server: free.fugui.lol
   port: 19482
   uuid: 36edddde-95f7-4f30-966e-6c19c737ef55
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    servername: swdist.apple.com
-    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
-    short-id: fa514b83
-    fingerprint: ios
-  fingerprint: ios
-  network: tcp
-- name: _台湾 12
-  type: vless
-  server: free.fugui.lol
-  port: 19482
-  uuid: ead3595f-4020-4e76-a3ec-c248e1a2f2f7
-  flow: xtls-rprx-vision
-  tls: true
-  reality-opts:
-    servername: swdist.apple.com
-    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
-    short-id: fa514b83
-    fingerprint: chrome
-  fingerprint: chrome
-  network: tcp
-- name: _台湾 14
-  type: vless
-  server: free.fugui.lol
-  port: 19482
-  uuid: a76b07ff-6fde-48d3-9c00-17a17ec3850d
   flow: xtls-rprx-vision
   tls: true
   reality-opts:
@@ -4614,30 +4886,12 @@ proxies:
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-1959049524
-  type: ss
-  server: 169.197.142.68
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-1827963904
   type: ss
   server: 138.199.43.159
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-2059002724
-  type: ss
-  server: 67.220.73.247
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: DGjtV63aPW3E
-- name: shadowsocks-1959112349
-  type: ss
-  server: 149.40.57.134
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-2072887566
   type: ss
   server: 47.91.15.175
@@ -4683,24 +4937,6 @@ proxies:
 - name: shadowsocks-1959050527
   type: ss
   server: 149.88.107.74
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1875129452
-  type: ss
-  server: 95.215.201.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1827146667
-  type: ss
-  server: 173.244.56.9
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
-- name: shadowsocks-1875022941
-  type: ss
-  server: 193.151.160.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4782,18 +5018,6 @@ proxies:
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-1959070401
-  type: ss
-  server: 38.91.107.57
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1875022992
-  type: ss
-  server: 185.215.132.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-2072887487
   type: ss
   server: 8.216.14.14
@@ -4803,12 +5027,6 @@ proxies:
 - name: shadowsocks-1959050517
   type: ss
   server: 23.166.88.189
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1875022976
-  type: ss
-  server: 185.176.206.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4890,57 +5108,9 @@ proxies:
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
-- name: shadowsocks-1959019486
-  type: ss
-  server: 38.64.138.135
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-1959050518
   type: ss
   server: 149.40.57.135
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959070404
-  type: ss
-  server: 172.111.36.123
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1958949310
-  type: ss
-  server: 38.22.17.129
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959048522
-  type: ss
-  server: 38.91.107.19
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959022485
-  type: ss
-  server: 38.22.17.219
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959049522
-  type: ss
-  server: 38.121.43.231
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959069396
-  type: ss
-  server: 38.91.107.188
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1957196934
-  type: ss
-  server: 38.107.226.140
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -4962,12 +5132,6 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1827146277
-  type: ss
-  server: 193.29.139.235
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
 - name: shadowsocks-2072887489
   type: ss
   server: 47.245.54.15
@@ -4986,12 +5150,6 @@ proxies:
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-2074020386
-  type: ss
-  server: 108.181.9.202
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: G5p6ww4o67HB
 - name: shadowsocks-1827963676
   type: ss
   server: 107.155.57.51
@@ -5004,39 +5162,9 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-2077042400
-  type: ss
-  server: 198.46.171.187
-  port: 23331
-  cipher: chacha20-ietf-poly1305
-  password: A6034C4106C14A54EBB79A3F9B843297
 - name: shadowsocks-1959022478
   type: ss
   server: 38.91.100.39
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1875023016
-  type: ss
-  server: 185.230.230.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959023479
-  type: ss
-  server: 66.163.125.120
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1827147700
-  type: ss
-  server: 138.199.42.68
-  port: 8080
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-1959047521
-  type: ss
-  server: 38.121.43.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -5064,12 +5192,6 @@ proxies:
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-1959071401
-  type: ss
-  server: 79.137.99.183
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-1827146860
   type: ss
   server: 82.38.31.191
@@ -5094,18 +5216,6 @@ proxies:
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
-- name: shadowsocks-1959047522
-  type: ss
-  server: 38.143.66.146
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1827146375
-  type: ss
-  server: 173.244.56.6
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
 - name: shadowsocks-1827147315
   type: ss
   server: 68.183.227.4
@@ -5118,18 +5228,6 @@ proxies:
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-- name: shadowsocks-2066778717
-  type: ss
-  server: 108.181.88.2
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 6yzcGxLalx0T
-- name: shadowsocks-2072360305
-  type: ss
-  server: 108.181.133.138
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: H12pAAJYL
 - name: shadowsocks-1959069397
   type: ss
   server: 38.128.66.32
@@ -5142,12 +5240,6 @@ proxies:
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
-- name: shadowsocks-1959071399
-  type: ss
-  server: 84.20.27.183
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-1957196916
   type: ss
   server: 79.127.184.75
@@ -5172,30 +5264,6 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1827146314
-  type: ss
-  server: 82.38.31.186
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: shadowsocks-1959048527
-  type: ss
-  server: 38.114.120.221
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1827146500
-  type: ss
-  server: 82.38.31.194
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-- name: shadowsocks-1827146852
-  type: ss
-  server: 193.29.139.168
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
 - name: shadowsocks-1827969653
   type: ss
   server: 213.183.63.60
@@ -5274,36 +5342,12 @@ proxies:
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
-- name: shadowsocks-1875022945
-  type: ss
-  server: 45.86.51.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1853341677
-  type: ss
-  server: 15.204.247.244
-  port: 443
-  cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
 - name: shadowsocks-2049999479
   type: ss
   server: 200.102.179.179
   port: 8388
   cipher: aes-256-gcm
   password: itzvpn@321
-- name: shadowsocks-1959023481
-  type: ss
-  server: 162.251.62.31
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959050522
-  type: ss
-  server: 169.197.140.247
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-1875023019
   type: ss
   server: 202.50.253.63
@@ -5316,42 +5360,12 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1959049527
-  type: ss
-  server: 38.109.228.110
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-1958985778
-  type: ss
-  server: 151.241.19.29
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: shadowsocks-2079514827
-  type: ss
-  server: 62.210.101.87
-  port: 19327
-  cipher: aes-128-gcm
-  password: RA8GRAWvNldIys+CmDluhEdSZKSFk0IQ
-- name: shadowsocks-1827146437
-  type: ss
-  server: 82.38.31.213
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
 - name: shadowsocks-2072423676
   type: ss
   server: 208.69.78.133
   port: 443
   cipher: chacha20-ietf-poly1305
   password: ncIkubmoDGslAA
-- name: shadowsocks-1827146202
-  type: ss
-  server: 82.38.31.46
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
 - name: shadowsocks-1955228289
   type: ss
   server: 152.53.1.57
@@ -5364,12 +5378,6 @@ proxies:
   port: 40643
   cipher: chacha20-ietf-poly1305
   password: Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c
-- name: shadowsocks-1875023024
-  type: ss
-  server: 193.151.163.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: shadowsocks-2064848398
   type: ss
   server: 108.181.121.178
@@ -5382,12 +5390,6 @@ proxies:
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-- name: shadowsocks-1827146684
-  type: ss
-  server: 82.38.31.49
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
 - name: shadowsocks-1827146718
   type: ss
   server: 15.204.246.132
@@ -5448,12 +5450,6 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-- name: _英国
-  type: ss
-  server: 82.38.31.165
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
 - name: _德国 16
   type: ss
   server: 47.245.167.223
@@ -5514,7 +5510,7 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-- name: vmess-512
+- name: vmess-515
   type: vmess
   server: 161.33.20.255
   port: 8880
@@ -5524,7 +5520,7 @@ proxies:
   network: ws
   ws-opts:
     path: e0856508-d693-450a-a099-455091dc4f25-vm
-- name: vmess-513
+- name: vmess-516
   type: vmess
   server: 168.110.63.247
   port: 8081
@@ -5537,7 +5533,7 @@ proxies:
     path: /vless
     headers:
       Host: 168.110.63.247
-- name: vmess-514
+- name: vmess-517
   type: vmess
   server: 149.88.23.207
   port: 18000
@@ -5545,7 +5541,7 @@ proxies:
   alterId: 0
   cipher: auto
   network: raw
-- name: vmess-515
+- name: vmess-518
   type: vmess
   server: 149.88.23.202
   port: 18000
@@ -5553,7 +5549,7 @@ proxies:
   alterId: 0
   cipher: auto
   network: tcp
-- name: vmess-516
+- name: vmess-519
   type: vmess
   server: 149.88.107.51
   port: 1270
@@ -5563,7 +5559,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-517
+- name: vmess-520
   type: vmess
   server: 169.197.142.22
   port: 18000
@@ -5572,16 +5568,7 @@ proxies:
   cipher: auto
   servername: 169.197.142.22
   network: tcp
-- name: vmess-518
-  type: vmess
-  server: 84.17.41.2
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  servername: jp01.a0a.xyz
-  network: tcp
-- name: vmess-519
+- name: vmess-521
   type: vmess
   server: 169.197.142.68
   port: 1270
@@ -5591,7 +5578,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-520
+- name: vmess-522
   type: vmess
   server: 38.128.66.241
   port: 1270
@@ -5601,7 +5588,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-521
+- name: vmess-523
   type: vmess
   server: 140.238.2.250
   port: 443
@@ -5609,7 +5596,7 @@ proxies:
   alterId: 0
   cipher: auto
   network: none
-- name: vmess-522
+- name: vmess-524
   type: vmess
   server: 43.173.67.42
   port: 47116
@@ -5617,7 +5604,7 @@ proxies:
   alterId: 0
   cipher: auto
   network: none
-- name: vmess-523
+- name: vmess-525
   type: vmess
   server: 23.150.152.65
   port: 1270
@@ -5626,23 +5613,6 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-  network: tcp
-- name: vmess-524
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-- name: vmess-525
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  servername: 23.162.200.198
   network: tcp
 - name: vmess-526
   type: vmess
@@ -5694,15 +5664,6 @@ proxies:
   network: tcp
 - name: vmess-531
   type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  servername: 67.220.85.46
-  network: tcp
-- name: vmess-532
-  type: vmess
   server: 129.146.77.248
   port: 39495
   uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
@@ -5713,7 +5674,7 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: none
-- name: vmess-533
+- name: vmess-532
   type: vmess
   server: 38.64.138.187
   port: 1270
@@ -5723,7 +5684,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-534
+- name: vmess-533
   type: vmess
   server: 38.128.66.212
   port: 1270
@@ -5733,7 +5694,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-535
+- name: vmess-534
   type: vmess
   server: 204.28.128.85
   port: 443
@@ -5747,7 +5708,7 @@ proxies:
     path: /linkvws
     headers:
       Host: avgobeat.org
-- name: vmess-536
+- name: vmess-535
   type: vmess
   server: 38.22.17.64
   port: 1270
@@ -5756,7 +5717,7 @@ proxies:
   cipher: auto
   tls: true
   network: tcp
-- name: vmess-537
+- name: vmess-536
   type: vmess
   server: 67.220.95.49
   port: 1270
@@ -5766,7 +5727,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-538
+- name: vmess-537
   type: vmess
   server: 38.64.138.135
   port: 1270
@@ -5776,7 +5737,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-539
+- name: vmess-538
   type: vmess
   server: 162.251.62.31
   port: 1270
@@ -5786,7 +5747,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: raw
-- name: vmess-540
+- name: vmess-539
   type: vmess
   server: 167.88.63.47
   port: 1270
@@ -5796,7 +5757,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-541
+- name: vmess-540
   type: vmess
   server: 156.245.232.239
   port: 35043
@@ -5807,7 +5768,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: vmess-542
+- name: vmess-541
   type: vmess
   server: 141.193.213.20
   port: 8443
@@ -5820,7 +5781,7 @@ proxies:
   ws-opts:
     headers:
       Host: matrix.phonicsindia.mobi
-- name: vmess-543
+- name: vmess-542
   type: vmess
   server: 38.110.1.246
   port: 18000
@@ -5829,7 +5790,7 @@ proxies:
   cipher: auto
   servername: community.fastly.steamstatic.com
   network: tcp
-- name: vmess-544
+- name: vmess-543
   type: vmess
   server: 38.128.66.249
   port: 1270
@@ -5839,7 +5800,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-545
+- name: vmess-544
   type: vmess
   server: 172.111.36.123
   port: 1270
@@ -5849,7 +5810,7 @@ proxies:
   tls: true
   servername: <nil>
   network: tcp
-- name: vmess-546
+- name: vmess-545
   type: vmess
   server: 167.88.63.39
   port: 1270
@@ -5859,7 +5820,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-547
+- name: vmess-546
   type: vmess
   server: 38.22.17.251
   port: 1270
@@ -5868,7 +5829,7 @@ proxies:
   cipher: auto
   tls: true
   network: tcp
-- name: vmess-548
+- name: vmess-547
   type: vmess
   server: 172.111.36.244
   port: 1270
@@ -5878,7 +5839,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-549
+- name: vmess-548
   type: vmess
   server: 38.22.17.197
   port: 1270
@@ -5888,7 +5849,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-550
+- name: vmess-549
   type: vmess
   server: 172.111.36.137
   port: 1270
@@ -5897,7 +5858,7 @@ proxies:
   cipher: auto
   tls: true
   network: tcp
-- name: vmess-551
+- name: vmess-550
   type: vmess
   server: 38.22.17.89
   port: 1270
@@ -5907,7 +5868,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-552
+- name: vmess-551
   type: vmess
   server: 38.91.106.159
   port: 1270
@@ -5917,7 +5878,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-553
+- name: vmess-552
   type: vmess
   server: 167.88.63.99
   port: 1270
@@ -5927,7 +5888,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-554
+- name: vmess-553
   type: vmess
   server: 172.111.36.126
   port: 1270
@@ -5937,7 +5898,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: raw
-- name: vmess-555
+- name: vmess-554
   type: vmess
   server: 167.88.63.37
   port: 1270
@@ -5947,7 +5908,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-556
+- name: vmess-555
   type: vmess
   server: 172.111.36.253
   port: 1270
@@ -5957,7 +5918,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-557
+- name: vmess-556
   type: vmess
   server: 38.91.106.182
   port: 1270
@@ -5967,7 +5928,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-558
+- name: vmess-557
   type: vmess
   server: 38.107.226.5
   port: 1270
@@ -5977,7 +5938,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-559
+- name: vmess-558
   type: vmess
   server: 66.163.125.51
   port: 1270
@@ -5987,16 +5948,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: raw
-- name: vmess-560
-  type: vmess
-  server: 67.220.95.3
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  servername: v2raynplus-v2raynplus-v2raynplus
-  network: tcp
-- name: vmess-561
+- name: vmess-559
   type: vmess
   server: 162.251.62.44
   port: 1270
@@ -6006,7 +5958,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-562
+- name: vmess-560
   type: vmess
   server: 67.220.74.250
   port: 1270
@@ -6016,7 +5968,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-563
+- name: vmess-561
   type: vmess
   server: 38.91.107.57
   port: 1270
@@ -6026,7 +5978,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-564
+- name: vmess-562
   type: vmess
   server: 216.106.182.225
   port: 1270
@@ -6036,7 +5988,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-565
+- name: vmess-563
   type: vmess
   server: 142.202.48.87
   port: 1270
@@ -6046,7 +5998,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-566
+- name: vmess-564
   type: vmess
   server: 162.251.62.35
   port: 1270
@@ -6056,7 +6008,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-567
+- name: vmess-565
   type: vmess
   server: 67.220.74.188
   port: 1270
@@ -6066,7 +6018,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-568
+- name: vmess-566
   type: vmess
   server: 172.111.38.246
   port: 1270
@@ -6076,7 +6028,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-569
+- name: vmess-567
   type: vmess
   server: 67.220.74.197
   port: 1270
@@ -6086,7 +6038,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-570
+- name: vmess-568
   type: vmess
   server: 38.91.107.188
   port: 1270
@@ -6096,7 +6048,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-571
+- name: vmess-569
   type: vmess
   server: 66.163.125.149
   port: 1270
@@ -6106,7 +6058,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-572
+- name: vmess-570
   type: vmess
   server: 162.251.62.42
   port: 1270
@@ -6115,7 +6067,7 @@ proxies:
   cipher: auto
   tls: true
   network: tcp
-- name: vmess-573
+- name: vmess-571
   type: vmess
   server: 38.91.100.69
   port: 1270
@@ -6125,7 +6077,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: raw
-- name: vmess-574
+- name: vmess-572
   type: vmess
   server: 38.91.107.84
   port: 1270
@@ -6135,7 +6087,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   network: tcp
-- name: vmess-575
+- name: vmess-573
   type: vmess
   server: v53.emfast.top
   port: 8881
@@ -6148,7 +6100,7 @@ proxies:
     path: /
     headers:
       Host: pull.free.video.10010.com
-- name: vmess-576
+- name: vmess-574
   type: vmess
   server: select-kr.ddnskunlun.com
   port: 9061
@@ -6156,7 +6108,7 @@ proxies:
   alterId: 0
   cipher: auto
   network: tcp
-- name: vmess-577
+- name: vmess-575
   type: vmess
   server: 192.9.250.241
   port: 443
@@ -6170,7 +6122,7 @@ proxies:
     path: /linkvws
     headers:
       Host: avgobeat.org
-- name: vmess-578
+- name: vmess-576
   type: vmess
   server: 47.86.90.31
   port: 443
@@ -6206,30 +6158,12 @@ proxies:
   port: 443
   password: 8e0f8ef2-5fe3-11ec-a8bf-f23c91cfbbc9
   sni: 27ade3be-tpneo0-u5ip77-duku.sg7.hyhuawei.com
-- name: hysteria2-2098014176
-  type: hysteria2
-  server: 203.198.86.142
-  port: 443
-  password: bdf3e15e-c64c-11ea-82ef-f23c9164ca5d
-  sni: 72755f9b-tpneo0-tsdg75-tlhh.nw4.hyhuawei.com
 - name: hysteria2-2076834809
   type: hysteria2
   server: 26fa62ff-tmm5c0-tpw4i4-1pckg.sg7.hyhuawei.com
   port: 443
   password: 526a1128-7487-11ee-9bca-f23c913c8d2b
   sni: 26fa62ff-tmm5c0-tpw4i4-1pckg.sg7.hyhuawei.com
-- name: hysteria2-2098014113
-  type: hysteria2
-  server: 203.198.86.142
-  port: 443
-  password: aed1cc24-351d-11ef-ba52-f23c9164ca5d
-  sni: bbe93722-tpneo0-u6diit-1rfon.nw4.hyhuawei.com
-- name: hysteria2-2098014170
-  type: hysteria2
-  server: 203.198.86.142
-  port: 443
-  password: 5acc7a7c-d7ea-11eb-8673-f23c9164ca5d
-  sni: 7613bf60-tpneo0-u1dz9j-12hj8.nw4.hyhuawei.com
 - name: hysteria2-2103083794
   type: hysteria2
   server: b69452ac-tpsyo0-tvk1qn-19les.sg7.hyhuawei.com
@@ -6248,12 +6182,6 @@ proxies:
   port: 443
   password: aed1cc24-351d-11ef-ba52-f23c9164ca5d
   sni: 0a2298d1-tm3mo0-0-1rfon.los.hyhuawei.com
-- name: hysteria2-2098014124
-  type: hysteria2
-  server: 203.198.86.142
-  port: 443
-  password: f5c0eda2-4b97-11ed-bd7c-f23c913c8d2b
-  sni: 7f6f42fd-tpneo0-ttyjoe-ieln.nw4.hyhuawei.com
 - name: _美国 46
   type: hysteria2
   server: vps.wannian.fun
@@ -6324,10 +6252,100 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: _德国 31
+  type: ss
+  server: 8.211.53.194
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: _德国 32
+  type: ss
+  server: 8.209.73.203
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: _德国 33
+  type: ss
+  server: 47.245.174.186
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: _德国 34
+  type: ss
+  server: 47.91.73.73
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: _德国 35
+  type: ss
+  server: 8.209.80.18
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: _德国 37
+  type: ss
+  server: 8.209.117.187
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
 proxy-groups:
 - name: 优选节点
   type: url-test
   proxies:
+  - shadowsocks-1959049524
+  - shadowsocks-2059002724
+  - shadowsocks-1959112349
+  - shadowsocks-1875129452
+  - shadowsocks-1827146667
+  - shadowsocks-1875022941
+  - shadowsocks-1959070401
+  - shadowsocks-1875022992
+  - shadowsocks-1875022976
+  - shadowsocks-1959047522
+  - shadowsocks-1959019486
+  - shadowsocks-1959070404
+  - shadowsocks-1959050522
+  - shadowsocks-1958949310
+  - shadowsocks-1959048522
+  - shadowsocks-1959022485
+  - shadowsocks-1959049522
+  - shadowsocks-1827146277
+  - shadowsocks-1959047520
+  - shadowsocks-2074020386
+  - shadowsocks-2077042400
+  - shadowsocks-1875023016
+  - shadowsocks-1959023479
+  - shadowsocks-1959069396
+  - shadowsocks-1827147700
+  - shadowsocks-1959047521
+  - shadowsocks-1959071401
+  - shadowsocks-1827146375
+  - shadowsocks-1959021485
+  - shadowsocks-2066778717
+  - shadowsocks-2072360305
+  - shadowsocks-1959071399
+  - shadowsocks-1827146314
+  - shadowsocks-1959048527
+  - shadowsocks-1830344687
+  - shadowsocks-1827146500
+  - shadowsocks-1827146852
+  - shadowsocks-1875022945
+  - shadowsocks-1853341677
+  - shadowsocks-1959023481
+  - shadowsocks-1957196934
+  - shadowsocks-1959049527
+  - shadowsocks-1958985778
+  - shadowsocks-2079514827
+  - shadowsocks-1827146437
+  - shadowsocks-1827146202
+  - shadowsocks-1875023024
+  - shadowsocks-1827146684
+  - _英国
+  - vmess-050
+  - vmess-051
+  - vmess-052
+  - vmess-053
+  - vmess-054
   - vless-2097913302
   - vless-2076631912
   - vless-2041509420
@@ -6413,7 +6431,6 @@ proxy-groups:
   - vless-2102727604
   - vless-2103418629
   - vless-2101700720
-  - vless-1920446029
   - vless-2092695289
   - vless-2088630664
   - vless-1849373497
@@ -6449,7 +6466,6 @@ proxy-groups:
   - vless-2096109654
   - vless-2050047132
   - vless-2101982688
-  - vless-1955232468
   - vless-1853341334
   - vless-2074141957
   - vless-2008694947
@@ -6620,7 +6636,6 @@ proxy-groups:
   - _德国 83
   - _德国 84
   - _台湾
-  - _台湾 2
   - _马来西亚
   - _台湾 4
   - _美国 31
@@ -6634,8 +6649,6 @@ proxy-groups:
   - _塞舌尔 9
   - _香港 3
   - _台湾 11
-  - _台湾 12
-  - _台湾 14
   - _爱尔兰 2
   - _俄罗斯 11
   - _俄罗斯 12
@@ -6689,10 +6702,7 @@ proxy-groups:
   - shadowsocks-1959069402
   - shadowsocks-2072887502
   - shadowsocks-1870576345
-  - shadowsocks-1959049524
   - shadowsocks-1827963904
-  - shadowsocks-2059002724
-  - shadowsocks-1959112349
   - shadowsocks-2072887566
   - shadowsocks-1959048535
   - shadowsocks-2072887494
@@ -6701,9 +6711,6 @@ proxy-groups:
   - shadowsocks-2072887534
   - shadowsocks-1870576189
   - shadowsocks-1959050527
-  - shadowsocks-1875129452
-  - shadowsocks-1827146667
-  - shadowsocks-1875022941
   - shadowsocks-1875022930
   - shadowsocks-1959070397
   - shadowsocks-2072887557
@@ -6717,11 +6724,8 @@ proxy-groups:
   - shadowsocks-1827963043
   - shadowsocks-2072887536
   - shadowsocks-1827963705
-  - shadowsocks-1959070401
-  - shadowsocks-1875022992
   - shadowsocks-2072887487
   - shadowsocks-1959050517
-  - shadowsocks-1875022976
   - shadowsocks-1827146619
   - shadowsocks-2072887547
   - shadowsocks-2098530510
@@ -6735,57 +6739,32 @@ proxy-groups:
   - shadowsocks-1870576255
   - shadowsocks-2072887528
   - shadowsocks-2072887539
-  - shadowsocks-1959019486
   - shadowsocks-1959050518
-  - shadowsocks-1959070404
-  - shadowsocks-1958949310
-  - shadowsocks-1959048522
-  - shadowsocks-1959022485
-  - shadowsocks-1959049522
-  - shadowsocks-1959069396
-  - shadowsocks-1957196934
   - shadowsocks-1827146529
   - shadowsocks-1827147377
   - shadowsocks-1875023050
-  - shadowsocks-1827146277
   - shadowsocks-2072887489
   - shadowsocks-1959021479
   - shadowsocks-1827963019
-  - shadowsocks-2074020386
   - shadowsocks-1827963676
   - shadowsocks-1959023489
-  - shadowsocks-2077042400
   - shadowsocks-1959022478
-  - shadowsocks-1875023016
-  - shadowsocks-1959023479
-  - shadowsocks-1827147700
-  - shadowsocks-1959047521
   - shadowsocks-1875023048
   - shadowsocks-1827146722
   - shadowsocks-1827146735
   - shadowsocks-1827963919
-  - shadowsocks-1959071401
   - shadowsocks-1827146860
   - shadowsocks-1827145964
   - shadowsocks-1870576322
   - shadowsocks-2072887511
-  - shadowsocks-1959047522
-  - shadowsocks-1827146375
   - shadowsocks-1827147315
   - shadowsocks-1827969041
-  - shadowsocks-2066778717
-  - shadowsocks-2072360305
   - shadowsocks-1959069397
   - shadowsocks-2072887558
-  - shadowsocks-1959071399
   - shadowsocks-1957196916
   - shadowsocks-1875023007
   - shadowsocks-1959070398
   - shadowsocks-1875023009
-  - shadowsocks-1827146314
-  - shadowsocks-1959048527
-  - shadowsocks-1827146500
-  - shadowsocks-1827146852
   - shadowsocks-1827969653
   - shadowsocks-2072887551
   - shadowsocks-2072887555
@@ -6799,25 +6778,14 @@ proxy-groups:
   - shadowsocks-1959048525
   - shadowsocks-1959020483
   - shadowsocks-2072887538
-  - shadowsocks-1875022945
-  - shadowsocks-1853341677
   - shadowsocks-2049999479
-  - shadowsocks-1959023481
-  - shadowsocks-1959050522
   - shadowsocks-1875023019
   - shadowsocks-1875022929
-  - shadowsocks-1959049527
-  - shadowsocks-1958985778
-  - shadowsocks-2079514827
-  - shadowsocks-1827146437
   - shadowsocks-2072423676
-  - shadowsocks-1827146202
   - shadowsocks-1955228289
   - shadowsocks-1991252791
-  - shadowsocks-1875023024
   - shadowsocks-2064848398
   - shadowsocks-1827146801
-  - shadowsocks-1827146684
   - shadowsocks-1827146718
   - _日本 5
   - _德国 8
@@ -6828,7 +6796,6 @@ proxy-groups:
   - _德国 13
   - _德国 14
   - _德国 15
-  - _英国
   - _德国 16
   - _德国 17
   - _德国 18
@@ -6839,9 +6806,6 @@ proxy-groups:
   - _德国 24
   - _德国 25
   - _德国 27
-  - vmess-512
-  - vmess-513
-  - vmess-514
   - vmess-515
   - vmess-516
   - vmess-517
@@ -6904,20 +6868,14 @@ proxy-groups:
   - vmess-574
   - vmess-575
   - vmess-576
-  - vmess-577
-  - vmess-578
   - hysteria2-2098014174
   - hysteria2-2094455525
   - hysteria2-2094454493
   - hysteria2-2085041269
-  - hysteria2-2098014176
   - hysteria2-2076834809
-  - hysteria2-2098014113
-  - hysteria2-2098014170
   - hysteria2-2103083794
   - hysteria2-2100110738
   - hysteria2-1955220921
-  - hysteria2-2098014124
   - _美国 46
   - trojan-2097575682
   - _美国 5
@@ -6928,11 +6886,71 @@ proxy-groups:
   - _德国 28
   - _德国 29
   - _德国 30
+  - _德国 31
+  - _德国 32
+  - _德国 33
+  - _德国 34
+  - _德国 35
+  - _德国 37
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: 手动选择
   type: select
   proxies:
+  - shadowsocks-1959049524
+  - shadowsocks-2059002724
+  - shadowsocks-1959112349
+  - shadowsocks-1875129452
+  - shadowsocks-1827146667
+  - shadowsocks-1875022941
+  - shadowsocks-1959070401
+  - shadowsocks-1875022992
+  - shadowsocks-1875022976
+  - shadowsocks-1959047522
+  - shadowsocks-1959019486
+  - shadowsocks-1959070404
+  - shadowsocks-1959050522
+  - shadowsocks-1958949310
+  - shadowsocks-1959048522
+  - shadowsocks-1959022485
+  - shadowsocks-1959049522
+  - shadowsocks-1827146277
+  - shadowsocks-1959047520
+  - shadowsocks-2074020386
+  - shadowsocks-2077042400
+  - shadowsocks-1875023016
+  - shadowsocks-1959023479
+  - shadowsocks-1959069396
+  - shadowsocks-1827147700
+  - shadowsocks-1959047521
+  - shadowsocks-1959071401
+  - shadowsocks-1827146375
+  - shadowsocks-1959021485
+  - shadowsocks-2066778717
+  - shadowsocks-2072360305
+  - shadowsocks-1959071399
+  - shadowsocks-1827146314
+  - shadowsocks-1959048527
+  - shadowsocks-1830344687
+  - shadowsocks-1827146500
+  - shadowsocks-1827146852
+  - shadowsocks-1875022945
+  - shadowsocks-1853341677
+  - shadowsocks-1959023481
+  - shadowsocks-1957196934
+  - shadowsocks-1959049527
+  - shadowsocks-1958985778
+  - shadowsocks-2079514827
+  - shadowsocks-1827146437
+  - shadowsocks-1827146202
+  - shadowsocks-1875023024
+  - shadowsocks-1827146684
+  - _英国
+  - vmess-050
+  - vmess-051
+  - vmess-052
+  - vmess-053
+  - vmess-054
   - vless-2097913302
   - vless-2076631912
   - vless-2041509420
@@ -7018,7 +7036,6 @@ proxy-groups:
   - vless-2102727604
   - vless-2103418629
   - vless-2101700720
-  - vless-1920446029
   - vless-2092695289
   - vless-2088630664
   - vless-1849373497
@@ -7054,7 +7071,6 @@ proxy-groups:
   - vless-2096109654
   - vless-2050047132
   - vless-2101982688
-  - vless-1955232468
   - vless-1853341334
   - vless-2074141957
   - vless-2008694947
@@ -7225,7 +7241,6 @@ proxy-groups:
   - _德国 83
   - _德国 84
   - _台湾
-  - _台湾 2
   - _马来西亚
   - _台湾 4
   - _美国 31
@@ -7239,8 +7254,6 @@ proxy-groups:
   - _塞舌尔 9
   - _香港 3
   - _台湾 11
-  - _台湾 12
-  - _台湾 14
   - _爱尔兰 2
   - _俄罗斯 11
   - _俄罗斯 12
@@ -7294,10 +7307,7 @@ proxy-groups:
   - shadowsocks-1959069402
   - shadowsocks-2072887502
   - shadowsocks-1870576345
-  - shadowsocks-1959049524
   - shadowsocks-1827963904
-  - shadowsocks-2059002724
-  - shadowsocks-1959112349
   - shadowsocks-2072887566
   - shadowsocks-1959048535
   - shadowsocks-2072887494
@@ -7306,9 +7316,6 @@ proxy-groups:
   - shadowsocks-2072887534
   - shadowsocks-1870576189
   - shadowsocks-1959050527
-  - shadowsocks-1875129452
-  - shadowsocks-1827146667
-  - shadowsocks-1875022941
   - shadowsocks-1875022930
   - shadowsocks-1959070397
   - shadowsocks-2072887557
@@ -7322,11 +7329,8 @@ proxy-groups:
   - shadowsocks-1827963043
   - shadowsocks-2072887536
   - shadowsocks-1827963705
-  - shadowsocks-1959070401
-  - shadowsocks-1875022992
   - shadowsocks-2072887487
   - shadowsocks-1959050517
-  - shadowsocks-1875022976
   - shadowsocks-1827146619
   - shadowsocks-2072887547
   - shadowsocks-2098530510
@@ -7340,57 +7344,32 @@ proxy-groups:
   - shadowsocks-1870576255
   - shadowsocks-2072887528
   - shadowsocks-2072887539
-  - shadowsocks-1959019486
   - shadowsocks-1959050518
-  - shadowsocks-1959070404
-  - shadowsocks-1958949310
-  - shadowsocks-1959048522
-  - shadowsocks-1959022485
-  - shadowsocks-1959049522
-  - shadowsocks-1959069396
-  - shadowsocks-1957196934
   - shadowsocks-1827146529
   - shadowsocks-1827147377
   - shadowsocks-1875023050
-  - shadowsocks-1827146277
   - shadowsocks-2072887489
   - shadowsocks-1959021479
   - shadowsocks-1827963019
-  - shadowsocks-2074020386
   - shadowsocks-1827963676
   - shadowsocks-1959023489
-  - shadowsocks-2077042400
   - shadowsocks-1959022478
-  - shadowsocks-1875023016
-  - shadowsocks-1959023479
-  - shadowsocks-1827147700
-  - shadowsocks-1959047521
   - shadowsocks-1875023048
   - shadowsocks-1827146722
   - shadowsocks-1827146735
   - shadowsocks-1827963919
-  - shadowsocks-1959071401
   - shadowsocks-1827146860
   - shadowsocks-1827145964
   - shadowsocks-1870576322
   - shadowsocks-2072887511
-  - shadowsocks-1959047522
-  - shadowsocks-1827146375
   - shadowsocks-1827147315
   - shadowsocks-1827969041
-  - shadowsocks-2066778717
-  - shadowsocks-2072360305
   - shadowsocks-1959069397
   - shadowsocks-2072887558
-  - shadowsocks-1959071399
   - shadowsocks-1957196916
   - shadowsocks-1875023007
   - shadowsocks-1959070398
   - shadowsocks-1875023009
-  - shadowsocks-1827146314
-  - shadowsocks-1959048527
-  - shadowsocks-1827146500
-  - shadowsocks-1827146852
   - shadowsocks-1827969653
   - shadowsocks-2072887551
   - shadowsocks-2072887555
@@ -7404,25 +7383,14 @@ proxy-groups:
   - shadowsocks-1959048525
   - shadowsocks-1959020483
   - shadowsocks-2072887538
-  - shadowsocks-1875022945
-  - shadowsocks-1853341677
   - shadowsocks-2049999479
-  - shadowsocks-1959023481
-  - shadowsocks-1959050522
   - shadowsocks-1875023019
   - shadowsocks-1875022929
-  - shadowsocks-1959049527
-  - shadowsocks-1958985778
-  - shadowsocks-2079514827
-  - shadowsocks-1827146437
   - shadowsocks-2072423676
-  - shadowsocks-1827146202
   - shadowsocks-1955228289
   - shadowsocks-1991252791
-  - shadowsocks-1875023024
   - shadowsocks-2064848398
   - shadowsocks-1827146801
-  - shadowsocks-1827146684
   - shadowsocks-1827146718
   - _日本 5
   - _德国 8
@@ -7433,7 +7401,6 @@ proxy-groups:
   - _德国 13
   - _德国 14
   - _德国 15
-  - _英国
   - _德国 16
   - _德国 17
   - _德国 18
@@ -7444,9 +7411,6 @@ proxy-groups:
   - _德国 24
   - _德国 25
   - _德国 27
-  - vmess-512
-  - vmess-513
-  - vmess-514
   - vmess-515
   - vmess-516
   - vmess-517
@@ -7509,20 +7473,14 @@ proxy-groups:
   - vmess-574
   - vmess-575
   - vmess-576
-  - vmess-577
-  - vmess-578
   - hysteria2-2098014174
   - hysteria2-2094455525
   - hysteria2-2094454493
   - hysteria2-2085041269
-  - hysteria2-2098014176
   - hysteria2-2076834809
-  - hysteria2-2098014113
-  - hysteria2-2098014170
   - hysteria2-2103083794
   - hysteria2-2100110738
   - hysteria2-1955220921
-  - hysteria2-2098014124
   - _美国 46
   - trojan-2097575682
   - _美国 5
@@ -7533,6 +7491,12 @@ proxy-groups:
   - _德国 28
   - _德国 29
   - _德国 30
+  - _德国 31
+  - _德国 32
+  - _德国 33
+  - _德国 34
+  - _德国 35
+  - _德国 37
   - DIRECT
 rules:
 - MATCH,优选节点
