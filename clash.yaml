@@ -1,12 +1,219 @@
-# Clash / Mihomo 订阅占位
-# 首轮：先用 verified.txt 里的节点由部署员生成正式 clash.yaml
-# 订阅地址固定，内容每 12 小时更新一次
-proxies: []
+# Clash / Mihomo 订阅 - 首轮 15 个节点，2026-12-05 生成，每 12 小时更新
+# 来源：verified.txt，V2CROSS 2026-12-04 23:00 快照
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+- name: United States
+  type: hysteria2
+  server: vpn-us-002.fastervpn.world
+  port: 443
+  password: qQe1z5kU8kN6SlKnDt9Ru3Qp
+  sni: vpn-us-002.fastervpn.world
+  skip-cert-verify: true
+- name: The Netherlands
+  type: vless
+  server: 188.114.97.3
+  port: 2053
+  uuid: 401d950d-4f5c-45c7-bf44-8b69acf35f6f
+  tls: true
+  servername: 7X70yYvt7EqotX-iq9N3RJt1Xn1JWKH9.ASdfSafDSAf.wOrkERs.dev
+  fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoidTBROThObHpLVyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: 7x70yyvt7eqotx-iq9n3rjt1xn1jwkh9.asdfsafdsaf.workers.dev
+- name: Iran
+  type: vless
+  server: 151.241.226.201
+  port: 2053
+  uuid: 52b1aca9-a2ba-4249-9e9f-d488f89c1445
+  tls: true
+  reality-opts:
+    servername: www.apple.com
+    public-key: dUFJ3jZPMH9WvjtAnUc9wYhO_IX1czIi-CidF_HdFDA
+    short-id: c267be657e1539ea
+    fingerprint: firefox
+  fingerprint: firefox
+  network: tcp
+  packet-encoding: xudp
+- name: Germany
+  type: hysteria2
+  server: vpn-de-001.fastervpn.world
+  port: 443
+  password: qQe1z5kU8kN6SlKnDt9Ru3Qp
+  sni: vpn-de-001.fastervpn.world
+  skip-cert-verify: true
+- name: United States-2
+  type: vless
+  server: 172.67.148.180
+  port: 443
+  uuid: 02e6ad71-7f85-4c3a-aac7-6171762bce87
+  tls: true
+  servername: suMMer-fieLD-3c5b.fSdfSDDf.WoRKErs.dEv
+  fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoia2N4eldGd0p6NVY1V3hrIiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcmVmaXgiLCJwYW5lbElQcyI6WyJbMjYwMjpmYzU5OjExOjY0OjpdIl19?ed=2560
+    headers:
+      Host: summer-field-3c5b.fsdfsddf.workers.dev
+- name: node-6
+  type: vless
+  server: 104.18.13.149
+  port: 443
+  uuid: 615d9f74-4d51-bad3-f240-2a840000000b
+  tls: true
+  servername: main.packetloss-com.workers.dev
+  fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /silaber
+    headers:
+      Host: main.packetloss-com.workers.dev
+  packet-encoding: xudp
+- name: node-7
+  type: vmess
+  server: vah4urdzl3jdx5r2.v.3dns.vip
+  port: 443
+  uuid: f23bb427c1f94373876c2f43e9f790f3
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: vah4urdzl3jdx5r2.v.3dns.vip
+  network: ws
+  ws-opts:
+    path: /ws-vmess
+    headers:
+      Host: vah4urdzl3jdx5r2.v.3dns.vip
+  skip-cert-verify: true
+- name: United Kingdom
+  type: vless
+  server: 78.129.150.216
+  port: 443
+  uuid: 7ec31525-7ac3-4597-8f39-a2d4edc46342
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    servername: strapi.io
+    public-key: SiSky02wHz-S0TDHKFTdYhnrlT8Y3CfRsekZlcdLXDY
+    short-id: fd55b698ee8c3629
+    fingerprint: chrome
+  fingerprint: chrome
+  network: tcp
+- name: The Netherlands-2
+  type: ss
+  server: 193.29.139.151
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+- name: United States-3
+  type: vless
+  server: 166.62.108.30
+  port: 8880
+  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: vms.lifetime17.workers.dev
+  packet-encoding: xudp
+- name: Iran-2
+  type: hysteria2
+  server: streambox.wwwinternetvideo.click
+  port: 443
+  password: 865e271f7c97b549b024255c9d02cebe9cc0c2c070a82b1e11bb11b9cd88dd01
+  sni: streambox.wwwinternetvideo.click
+  skip-cert-verify: true
+- name: Ukraine
+  type: hysteria2
+  server: 138.124.0.168
+  port: 8080
+  password: h_B9x3942fJ9x_Kpx3914KQ_nZ934HFg_rT
+  sni: hopp-legend-se.roxa.org
+- name: United States-4
+  type: vless
+  server: 172.67.223.190
+  port: 2086
+  uuid: e6bad6ca-ab7c-4bdd-b07e-5c8ec407decd
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoidGpkTkY2VHk0bE1pV3AiLCJwcm90b2NvbCI6InZsIiwibW9kZSI6InByZWZpeCIsInBhbmVsSVBzIjpbIlsyNjAyOmZjNTk6YjA6NjQ6Ol0iXX0=?ed=2560
+    headers:
+      Host: cool-hill-7fe5.thenewata.workers.dev
+  packet-encoding: xudp
+- name: United States-5
+  type: vless
+  server: curly-night-6928.ggdhchjk.workers.dev
+  port: 443
+  uuid: 4ce7cb8a-f9b1-4bfa-a80d-9e168c61a633
+  tls: true
+  servername: curly-night-6928.ggdhchjk.workers.dev
+  fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: curly-night-6928.ggdhchjk.workers.dev
+  packet-encoding: xudp
+- name: Germany-2
+  type: vless
+  server: neth.lckdwn.ru
+  port: 8443
+  uuid: 32349ee8-8551-45fa-a265-8704cec72936
+  tls: true
+  servername: neth.lckdwn.ru
+  fingerprint: edge
+  alpn:
+  - h2
+  - http/1.1
+  network: tcp
+  packet-encoding: xudp
 proxy-groups:
-  - name: 优选节点
-    type: url-test
-    proxies: []
-    url: http://www.gstatic.com/generate_204
-    interval: 300
+- name: 优选节点
+  type: url-test
+  proxies:
+  - United States
+  - The Netherlands
+  - Iran
+  - Germany
+  - United States-2
+  - node-6
+  - node-7
+  - United Kingdom
+  - The Netherlands-2
+  - United States-3
+  - Iran-2
+  - Ukraine
+  - United States-4
+  - United States-5
+  - Germany-2
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: 手动选择
+  type: select
+  proxies:
+  - United States
+  - The Netherlands
+  - Iran
+  - Germany
+  - United States-2
+  - node-6
+  - node-7
+  - United Kingdom
+  - The Netherlands-2
+  - United States-3
+  - Iran-2
+  - Ukraine
+  - United States-4
+  - United States-5
+  - Germany-2
+  - DIRECT
 rules:
-  - MATCH,优选节点
+- MATCH,优选节点
