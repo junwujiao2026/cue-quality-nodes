@@ -151,6 +151,7 @@ def main():
         yaml.safe_dump(config,f,allow_unicode=True,sort_keys=False)
     with open(REPO/"v2ray-base64.txt","w",encoding="utf-8") as f: f.write(base64.b64encode(("\n".join(selected)).encode()).decode())
     with open(REPO/"all.txt","w",encoding="utf-8") as f: f.write("\n".join(selected)+"\n")
+    with open(REPO/"shadowrocket.txt","w",encoding="utf-8") as f: f.write("\n".join(selected)+"\n")
     header=f"节点池（{len(selected)}个安全节点）- 来源：Au1rxx + free18 + NodesRadar Trojan\n更新频率：每 12 小时，由 GitHub Action 自动更新\n提醒：免费公开节点随时失效，不要用它登录网银、支付、主邮箱等重要账号。\n\n"
     with open(REPO/"verified.txt","w",encoding="utf-8") as f:
         f.write(header)
