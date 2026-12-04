@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GitHub Action version: fetch Au1rxx + free18 + NodesRadar Trojan, dedup safe-first,
-pick 600 safe nodes (VLESS 355, SS 157, VMess 68, Hy2 14, Trojan 6), regenerate subscriptions.
+pick 750 safe nodes (VLESS 355, SS 291, VMess 83, Hy2 15, Trojan 6), regenerate subscriptions.
 Runs on GitHub, no Phoenix tokens, no approval needed."""
 import base64, json, pathlib, re, urllib.parse, urllib.request, collections, datetime, sys
 try:
@@ -13,6 +13,7 @@ SOURCES = [
     "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt",
     "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
     "https://radarhub.top/by-protocol/trojan.txt",
+    "https://radarhub.top/v2ray.txt",
 ]
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -67,13 +68,13 @@ def main():
     safe=[u for u in uniq if u.split("://")[0] in supported]
     by=collections.defaultdict(list)
     for u in safe: by[u.split("://")[0]].append(u)
-    alloc={"vless":355,"ss":157,"vmess":68,"hysteria2":14,"trojan":6}
+    alloc={"vless":355,"ss":291,"vmess":83,"hysteria2":15,"trojan":6}
     selected=[]
     for k,n in alloc.items(): selected.extend(by.get(k,[])[:n])
     # fill up to 600 from remaining safe if a protocol is short
-    if len(selected)<600:
-        rest=[u for u in safe if u not in selected]; selected.extend(rest[:600-len(selected)])
-    selected=selected[:600]
+    if len(selected)<750:
+        rest=[u for u in safe if u not in selected]; selected.extend(rest[:750-len(selected)])
+    selected=selected[:750]
     print("selected", len(selected), collections.Counter([x.split("://")[0] for x in selected]))
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
