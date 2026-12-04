@@ -1,0 +1,12 @@
+# Clash / Mihomo 订阅占位
+# 首轮：先用 verified.txt 里的节点由部署员生成正式 clash.yaml
+# 订阅地址固定，内容每 12 小时更新一次
+proxies: []
+proxy-groups:
+  - name: 优选节点
+    type: url-test
+    proxies: []
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+rules:
+  - MATCH,优选节点

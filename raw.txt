@@ -1,0 +1,3 @@
+# 原始采集节点，待验证
+# 来源：GitHub / Telegram / 公开订阅 / Cloudflare 优选 IP
+# 首轮先用 verified.txt 里的 15 个，下一轮由采集员补充
