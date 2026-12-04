@@ -1,7 +1,7 @@
 节点池（200个）- 来源：Au1rxx/free-vpn-subscriptions（HTTP 实测验证）+ free18/v2ray
+⚠️ 静态筛查：44 个已标红（关闭证书校验 19、unsafe 8、security=none 25，有重叠），已从正式订阅移出，正式订阅只剩 156 个安全节点。标红节点只留在本文件和 raw.txt 里供安全员筛查，筛查完成前别用于网银、支付或主邮箱。
 去重后 773 个唯一节点，按协议分层取 200 个：VLESS 100、VMess 50、SS 25、Hysteria2 22、Trojan 3
 生成时间：2026-12-05，更新频率：每 12 小时
-提醒：免费公开节点随时失效，速度不保证，不要用它登录网银、支付、主邮箱等重要账号。导入客户端后先测延迟/可用性，Cue 群组 agent 再慢慢筛选出 S/A 级。
 
 vless://5e6575a1-459c-4077-ac3d-92dea966ad7c@139.162.91.137:443?fp=chrome&host=itunes.apple.com&path=%2Fws&pbk=4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw&security=reality&sid=0c0c806b&sni=itunes.apple.com&type=ws#vless-2041509420
 vless://81f4e114-5a60-41b5-9038-8d742380c84f@172.105.197.24:443?fp=chrome&host=itunes.apple.com&path=%2Fws&pbk=EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms&security=reality&sid=772bef67&sni=itunes.apple.com&type=ws#vless-2041509429
