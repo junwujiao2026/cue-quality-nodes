@@ -16,6 +16,17 @@ account edgetunnel, musetest.kdns.fr, added 2026-12-06) gets exactly the same tr
 again. CF cap (Jhon 2026-12-06): CF-fronted nodes in the final batch — identified the
 same way cf_swap identifies them — must never exceed 300 in total; if they would, CF
 candidates are trimmed last-in-first-out until within the cap.
+Device-matrix outputs (Jhon 2026-12-06): probe/*.json keep per-device test
+records separately (desktop Mihomo / iPhone Shadowrocket / V2Ray device) —
+devices are not one environment, and the Action's remote tests are
+remote_only reference, never a device verdict. After the batch is finalized,
+three extra outputs are emitted from the SAME batch: desktop-mihomo.yaml
+(identical rendering to clash.yaml), v2ray-device.txt (identical content to
+v2ray-base64.txt), and iphone-shadowrocket.txt — the batch minus endpoints
+the iPhone probe file records as iphone_failed or regional_unavailable
+(exclusion model chosen by Jhon: only confirmed iPhone failures are removed,
+everything else stays; iPhone Shadowrocket usability is the final priority).
+Probe files missing or malformed are treated as empty and never fail the run.
 Three-strike rule (Jhon 2026-12-06): a candidate endpoint that tests dead in 3
 consecutive update cycles is permanently removed from its candidates file — no
 indefinite retention. Strike counts persist in scripts/dead_strikes.json (committed
@@ -147,6 +158,46 @@ def load_residential_candidates():
 RES_CANDIDATES, RES_CAND_SET = load_residential_candidates()
 TG_CANDIDATES, TG_CAND_SET = load_candidates_file(TG_CANDIDATES_FILE, "TG候选")
 CF_CANDIDATES, CF_CAND_SET = load_candidates_file(CF_CANDIDATES_FILE, "CF候选")
+
+# 设备矩阵探针（Jhon 2026-12-06）：probe/*.json 按设备分别保存实测记录
+# （电脑 Mihomo / iPhone 小火箭 / V2Ray 设备），三种环境不混用；Action 的远程
+# 测活只是 remote_only 参考，永远不能覆盖设备实测结论。探针文件缺失/损坏按空处理。
+PROBE_DIR = REPO / "probe"
+PROBE_FILES = ("iphone-shadowrocket.json", "desktop-mihomo.json", "v2ray-device.json")
+# iPhone 默认订阅的剔除状态（排除法，Jhon 2026-12-06）：只有记录为这两种状态的
+# 端点才从 iPhone 输出中剔除，其余照常保留
+IPHONE_EXCLUDE_STATUSES = {"iphone_failed", "regional_unavailable"}
+
+def load_probe_results(filename):
+    """Load one probe file's results dict {host:port: {"status": ...}}.
+    Missing/malformed file or unexpected shape returns {}; never raises."""
+    try:
+        data = json.loads((PROBE_DIR / filename).read_text(encoding="utf-8"))
+        results = data.get("results") if isinstance(data, dict) else None
+        if isinstance(results, dict):
+            return {str(k): v for k, v in results.items() if str(k)}
+        print(f"探针文件 {filename} 结构异常，按空处理")
+    except Exception as e:
+        print(f"探针文件 {filename} 读取失败，按空处理:", e)
+    return {}
+
+def load_probes():
+    """Load all device probe files. Returns {filename: results dict}."""
+    return {name: load_probe_results(name) for name in PROBE_FILES}
+
+def iphone_exclusion_set(probes=None):
+    """Endpoints excluded from the iPhone default output: those recorded
+    iphone_failed or regional_unavailable in probe/iphone-shadowrocket.json.
+    Exclusion model (Jhon 2026-12-06): everything not recorded with one of
+    those two statuses stays in the iPhone output."""
+    if probes is None:
+        probes = load_probes()
+    excluded = set()
+    for hp, entry in probes.get("iphone-shadowrocket.json", {}).items():
+        status = entry.get("status") if isinstance(entry, dict) else entry
+        if status in IPHONE_EXCLUDE_STATUSES:
+            excluded.add(hp)
+    return excluded
 
 # 三振状态：{endpoint "host:port": 连续测活失败轮数}，由工作流随批提交持久化
 STRIKES_FILE = pathlib.Path(__file__).resolve().parent / "dead_strikes.json"
@@ -739,6 +790,11 @@ def main():
         test_summary += f"；{_label} {_t} 个，测活通 {_a} 个，已纳入 {_i} 个"
     test_summary += f"；三振扔掉 {retired_n} 个"
     test_summary += f"；CF优选总数 {cf_total_n}/300" + (f"（超限裁剪 CF候选 {cf_trimmed_n} 个）" if cf_trimmed_n else "")
+    # 设备矩阵：批次定版后，按 iPhone 探针记录剔除确认失败/地区不可用的端点，生成 iPhone 输出
+    iphone_excluded_eps = iphone_exclusion_set()
+    iphone_selected = [u for u in selected if hostport(u) not in iphone_excluded_eps]
+    iphone_excluded_n = len(selected) - len(iphone_selected)
+    test_summary += f"；iPhone输出 {len(iphone_selected)} 个（剔除 {iphone_excluded_n} 个）"
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
@@ -815,6 +871,10 @@ def main():
     with open(REPO/"v2ray-base64.txt","w",encoding="utf-8") as f: f.write(base64.b64encode(("\n".join(selected)).encode()).decode())
     with open(REPO/"all.txt","w",encoding="utf-8") as f: f.write("\n".join(selected)+"\n")
     with open(REPO/"shadowrocket.txt","w",encoding="utf-8") as f: f.write("\n".join(selected)+"\n")
+    with open(REPO/"iphone-shadowrocket.txt","w",encoding="utf-8") as f: f.write("\n".join(iphone_selected)+"\n")
+    # 桌面 Mihomo / V2Ray 设备暂无独立实测数据：输出同一批，内容与 clash.yaml / v2ray-base64.txt 完全一致
+    (REPO/"desktop-mihomo.yaml").write_bytes((REPO/"clash.yaml").read_bytes())
+    (REPO/"v2ray-device.txt").write_bytes((REPO/"v2ray-base64.txt").read_bytes())
     header=f"节点池（{len(selected)}个安全节点）- 来源：Au1rxx + free18 + NodesRadar Trojan\n更新频率：每 12 小时，由 GitHub Action 自动更新\n提醒：免费公开节点随时失效，不要用它登录网银、支付、主邮箱等重要账号。\n\n"
     with open(REPO/"verified.txt","w",encoding="utf-8") as f:
         f.write(header)
