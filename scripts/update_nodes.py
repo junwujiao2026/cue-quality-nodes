@@ -4,6 +4,10 @@ pick 750 safe nodes (VLESS 355, SS 291, VMess 83, Hy2 15, Trojan 6), regenerate 
 S/A pinning: the 54 screened-good endpoints from Issue #1 are kept whenever still available
 (fresh pull first, else the current all.txt in this checkout).
 Residential pinning: the 4 confirmed residential endpoints are kept the same way.
+Residential candidates: scripts/residential_candidates.txt (56 non-mainland residential
+endpoints confirmed 2026-12-06) is merged into the candidate pool every run; candidates
+must pass the TCP test (not exempt), but an alive candidate is pinned into the final
+batch for that run; a dead candidate stays in the file and is retested next run.
 CF优选 swap: after pinning, Cloudflare-compatible nodes (CF anycast server, or domain +
 ws/grpc + TLS; never reality, never the pinned endpoints) get their server swapped to a
 same-port BestCF优选 candidate; if the BestCF lists cannot be fetched the swap is skipped.
@@ -87,6 +91,40 @@ def hostport(u):
         return f"{p.hostname}:{p.port}"
     except Exception:
         return None
+
+# 住宅候选（境外，2026-12-06 分类确认）：每轮并入候选池测活，通的锁定纳入，死的留文件下轮重测
+CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "residential_candidates.txt"
+
+def load_residential_candidates():
+    """Load scripts/residential_candidates.txt (one URI per line, # comments).
+    Returns (uris, endpoint_set). Safety filter re-applied; hy2:// normalized.
+    On any error returns ([], set()) so the update never fails on this file."""
+    try:
+        lines = CANDIDATES_FILE.read_text(encoding="utf-8").splitlines()
+    except Exception as e:
+        print("住宅候选文件读取失败，跳过:", e)
+        return [], set()
+    uris = []
+    seen = set()
+    for line in lines:
+        u = line.strip()
+        if not u or u.startswith("#"):
+            continue
+        u = u.replace("hy2://", "hysteria2://")
+        if flag_reason(u):
+            continue
+        if u not in seen:
+            seen.add(u)
+            uris.append(u)
+    eps = set()
+    for u in uris:
+        hp = hostport(u)
+        if hp:
+            eps.add(hp)
+    print(f"住宅候选加载：{len(uris)} 条 URI，{len(eps)} 个端点")
+    return uris, eps
+
+RES_CANDIDATES, RES_CAND_SET = load_residential_candidates()
 
 def pin_sa54(selected, fresh_pool, fallback_uris):
     """Ensure the 54 S/A endpoints stay in the pool. Returns (selected, kept, swapped, missing)."""
@@ -401,11 +439,15 @@ def tcp_test(selected):
     print(summary)
     return summary, results
 
-def drop_dead_and_topup(selected, safe_pool, results):
+def drop_dead_and_topup(selected, safe_pool, results, cand_uris=(), cand_set=frozenset()):
     """Drop TCP-dead nodes and top back up to 750 with tested-alive fillers.
     Exempt from dropping: hysteria2 (UDP-based, TCP test does not apply),
     the locked S/A 54 endpoints, and nodes whose host:port cannot be parsed.
-    Returns (selected, dropped_count, topped_count)."""
+    Residential candidates are NOT exempt: they must pass the TCP test, but an
+    alive candidate is pinned into the final batch (protected from the 750 cap,
+    like S/A 54 / residential 4); a dead candidate is skipped this run and
+    retested next run from scripts/residential_candidates.txt.
+    Returns (selected, dropped, topped, cand_total, cand_alive, cand_included)."""
     def is_dead(u):
         if u.startswith("hysteria2://"):
             return False
@@ -415,20 +457,53 @@ def drop_dead_and_topup(selected, safe_pool, results):
         return hp in results and results[hp] is None
     kept = [u for u in selected if not is_dead(u)]
     dropped = len(selected) - len(kept)
+    # --- residential candidates: probe endpoints not covered by `results`, pin alive ones ---
+    cand_uris = list(cand_uris)
+    cand_set = set(cand_set)
+    have = set(kept)
+    have_hp = {hostport(u) for u in kept}
+    missing = [u for u in cand_uris if u not in have and hostport(u) not in have_hp]
+    need_probe = [u for u in missing if hostport(u) not in results]
+    extra = tcp_probe(need_probe) if need_probe else {}
+    allres = dict(results); allres.update(extra)
+    hy2_eps = {hostport(u) for u in cand_uris if u.startswith("hysteria2://")}
+    def cand_alive(hp):
+        # hysteria2 is UDP: the TCP test does not apply (same rule as everywhere else)
+        return hp in hy2_eps or allres.get(hp) is not None
+    cand_alive_n = sum(1 for hp in cand_set if cand_alive(hp))
+    for u in missing:
+        hp = hostport(u)
+        if cand_alive(hp):
+            kept.append(u); have.add(u); have_hp.add(hp)
+    # cap at 750 without cutting pinned endpoints (S/A 54, residential 4, alive candidates)
+    if len(kept) > 750:
+        protected = SA54_SET | RES4_SET | cand_set
+        excess = len(kept) - 750
+        trimmed = []
+        for u in reversed(kept):
+            if excess > 0 and hostport(u) not in protected:
+                excess -= 1
+                continue
+            trimmed.append(u)
+        kept = list(reversed(trimmed))
     topped = 0
     if len(kept) < 750:
         have = set(kept)
         have_hp = {hostport(u) for u in kept}
-        candidates = [u for u in safe_pool if u not in have and hostport(u) not in have_hp][:400]
-        cand_results = tcp_probe(candidates) if candidates else {}
-        for u in candidates:
+        fillers = [u for u in safe_pool if u not in have and hostport(u) not in have_hp][:400]
+        fill_results = tcp_probe(fillers) if fillers else {}
+        for u in fillers:
             if len(kept) >= 750:
                 break
             hp = hostport(u)
-            if u.startswith("hysteria2://") or hp is None or cand_results.get(hp) is not None:
+            if u.startswith("hysteria2://") or hp is None or fill_results.get(hp) is not None:
                 kept.append(u); topped += 1
-    print(f"drop-dead: dropped {dropped}, topped up {topped}, final {len(kept)}")
-    return kept[:750], dropped, topped
+    kept = kept[:750]
+    final_hp = {hostport(u) for u in kept}
+    cand_included = sum(1 for hp in cand_set if hp in final_hp)
+    print(f"drop-dead: dropped {dropped}, topped up {topped}, final {len(kept)}; "
+          f"住宅候选 {len(cand_set)} 个，测活通 {cand_alive_n} 个，已纳入 {cand_included} 个")
+    return kept, dropped, topped, len(cand_set), cand_alive_n, cand_included
 
 def main():
     all_uris = []
@@ -453,6 +528,11 @@ def main():
     print("unique safe", len(uniq), collections.Counter([x.split("://")[0] for x in uniq]))
     supported=["vless","vmess","ss","hysteria2","trojan"]
     safe=[u for u in uniq if u.split("://")[0] in supported]
+    # 住宅候选并入候选池（按 URI 去重；安全过滤在加载时已重过一遍），在 CF 换入/测活之前
+    _safe_set=set(safe)
+    _new_cands=[u for u in RES_CANDIDATES if u not in _safe_set]
+    safe.extend(_new_cands)
+    print(f"住宅候选并入候选池：新增 {len(_new_cands)} 条（候选共 {len(RES_CANDIDATES)} 条）")
     by=collections.defaultdict(list)
     for u in safe: by[u.split("://")[0]].append(u)
     alloc={"vless":355,"ss":291,"vmess":83,"hysteria2":15,"trojan":6}
@@ -475,8 +555,8 @@ def main():
     print(f"Residential pinning: kept {res_kept}/4, missing {res_missing}")
     selected, cf_swapped = cf_swap(selected)
     test_summary, test_results = tcp_test(selected)
-    selected, dropped_n, topped_n = drop_dead_and_topup(selected, safe, test_results)
-    test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"
+    selected, dropped_n, topped_n, cand_total, cand_alive_n, cand_included = drop_dead_and_topup(selected, safe, test_results, RES_CANDIDATES, RES_CAND_SET)
+    test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个；住宅候选 {cand_total} 个，测活通 {cand_alive_n} 个，已纳入 {cand_included} 个"
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
