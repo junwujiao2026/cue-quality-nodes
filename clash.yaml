@@ -2547,6 +2547,20 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
+- name: _瑞士
+  type: vless
+  server: 45.90.59.15
+  port: 443
+  uuid: 3950b45e-740d-4dca-ac95-505ec8534592
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    servername: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+    public-key: P7S4UPFlQbmiBr4txyy8NZIMTrmO3UdxyH16WBU-YzY
+    short-id: 19253fae84102271
+    fingerprint: chrome
+  fingerprint: chrome
+  network: tcp
 - name: _美国 2
   type: vless
   server: 162.35.173.194
@@ -2967,19 +2981,6 @@ proxies:
     servername: bdc5a0t.lt4.h1clayd.click
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
-    fingerprint: firefox
-  fingerprint: firefox
-  network: tcp
-- name: _芬兰 3
-  type: vless
-  server: db66aft.ch1.h1clayd.click
-  port: 443
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    servername: db66aft.ch1.h1clayd.click
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
     fingerprint: firefox
   fingerprint: firefox
   network: tcp
@@ -7152,19 +7153,7 @@ proxies:
   - h2
   - http/1.1
   network: xhttp
-- name: 92oneclickvpnkeys
-  type: vless
-  server: 89.167.2.185
-  port: 993
-  uuid: 17ead557-8407-42ae-b9a1-f11a869f99c6
-  tls: true
-  servername: ifi1.modemjibi.com
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: ifi1.modemjibi.com
-- name: vless-724
+- name: vless-723
   type: vless
   server: 89.167.80.209
   port: 443
@@ -7198,7 +7187,7 @@ proxies:
   ws-opts:
     headers:
       Host: hw8.iranichergh.com.
-- name: vless-727
+- name: vless-726
   type: vless
   server: cloud-de01.dynv6.net
   port: 443
@@ -7212,7 +7201,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-728
+- name: vless-727
   type: vless
   server: cloud-de01.dynv6.net
   port: 443
@@ -7224,7 +7213,7 @@ proxies:
     public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38
     short-id: 8f3c6e2a1b5d4f09
   network: tcp
-- name: vless-729
+- name: vless-728
   type: vless
   server: de1.0a0.uk
   port: 443
@@ -7238,7 +7227,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-730
+- name: vless-729
   type: vless
   server: direct.newsportal.click
   port: 8443
@@ -7264,7 +7253,7 @@ proxies:
     public-key: eQEO3iUl9dBOkYPnojmtLkOndKbv-P8ZbCjkU5oNNGI
     short-id: 10e8df4315515493
   network: tcp
-- name: vless-732
+- name: vless-731
   type: vless
   server: ger1.nihaoschool.space
   port: 443
@@ -7278,7 +7267,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-733
+- name: vless-732
   type: vless
   server: hw7.jirjirakirani.com
   port: 993
@@ -7316,7 +7305,7 @@ proxies:
     public-key: eQEO3iUl9dBOkYPnojmtLkOndKbv-P8ZbCjkU5oNNGI
     short-id: 10e8df4315515493
   network: tcp
-- name: vless-736
+- name: vless-735
   type: vless
   server: panel.jorvexo.ir
   port: 1152
@@ -7329,7 +7318,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: xhttp
-- name: vless-737
+- name: vless-736
   type: vless
   server: panel.jorvexo.ir
   port: 1152
@@ -7342,7 +7331,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: xhttp
-- name: vless-738
+- name: vless-737
   type: vless
   server: rial-ge5.torshikhoone.ir
   port: 443
@@ -7356,7 +7345,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-739
+- name: vless-738
   type: vless
   server: 85.90.197.220
   port: 443
@@ -7370,7 +7359,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-740
+- name: vless-739
   type: vless
   server: 38.207.178.28
   port: 20086
@@ -7383,7 +7372,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-741
+- name: vless-740
   type: vless
   server: gift.configfast.pro
   port: 8686
@@ -7396,7 +7385,7 @@ proxies:
     fingerprint: chrome
   fingerprint: chrome
   network: tcp
-- name: vless-742
+- name: vless-741
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -7505,6 +7494,17 @@ proxies:
     path: /ws
     headers:
       Host: wryly-messiest.video-streams.org
+- name: vless-2099425845
+  type: vless
+  server: 93.123.101.198
+  port: 443
+  uuid: a346c521-7a7f-452b-9356-a4893feb5982
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    servername: de14-r.bankai.party
+    public-key: FWitre1jinQR7qz5HQ0q2Q4Gg9xA9B0SyizCziN7Ch0
+  network: raw
 proxy-groups:
 - name: 优选节点
   type: url-test
@@ -7701,6 +7701,7 @@ proxy-groups:
   - _美国
   - _台湾
   - _西班牙
+  - _瑞士
   - _美国 2
   - _俄罗斯 2
   - _俄罗斯 3
@@ -7734,7 +7735,6 @@ proxy-groups:
   - _阿拉伯联合酋长国 24
   - _阿拉伯联合酋长国 25
   - _土耳其 2
-  - _芬兰 3
   - _塞舌尔 4
   - _德国 25
   - _塞舌尔 7
@@ -8231,26 +8231,25 @@ proxy-groups:
   - 63oneclickvpnkeys
   - 32oneclickvpnkeys
   - 37oneclickvpnkeys-2
-  - 92oneclickvpnkeys
-  - vless-724
+  - vless-723
   - 63oneclickvpnkeys-2
   - 31oneclickvpnkeys
+  - vless-726
   - vless-727
   - vless-728
   - vless-729
-  - vless-730
   - 42oneclickvpnkeys
+  - vless-731
   - vless-732
-  - vless-733
   - 95oneclickvpnkeys
   - 42oneclickvpnkeys-2
+  - vless-735
   - vless-736
   - vless-737
   - vless-738
   - vless-739
   - vless-740
   - vless-741
-  - vless-742
   - V2ray_Collector-10
   - 72oneclickvpnkeys
   - 72oneclickvpnkeys-2
@@ -8259,6 +8258,7 @@ proxy-groups:
   - vless-2103551019-2
   - vless-2107751883-2
   - vless-2107746201-2
+  - vless-2099425845
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: 手动选择
@@ -8456,6 +8456,7 @@ proxy-groups:
   - _美国
   - _台湾
   - _西班牙
+  - _瑞士
   - _美国 2
   - _俄罗斯 2
   - _俄罗斯 3
@@ -8489,7 +8490,6 @@ proxy-groups:
   - _阿拉伯联合酋长国 24
   - _阿拉伯联合酋长国 25
   - _土耳其 2
-  - _芬兰 3
   - _塞舌尔 4
   - _德国 25
   - _塞舌尔 7
@@ -8986,26 +8986,25 @@ proxy-groups:
   - 63oneclickvpnkeys
   - 32oneclickvpnkeys
   - 37oneclickvpnkeys-2
-  - 92oneclickvpnkeys
-  - vless-724
+  - vless-723
   - 63oneclickvpnkeys-2
   - 31oneclickvpnkeys
+  - vless-726
   - vless-727
   - vless-728
   - vless-729
-  - vless-730
   - 42oneclickvpnkeys
+  - vless-731
   - vless-732
-  - vless-733
   - 95oneclickvpnkeys
   - 42oneclickvpnkeys-2
+  - vless-735
   - vless-736
   - vless-737
   - vless-738
   - vless-739
   - vless-740
   - vless-741
-  - vless-742
   - V2ray_Collector-10
   - 72oneclickvpnkeys
   - 72oneclickvpnkeys-2
@@ -9014,6 +9013,7 @@ proxy-groups:
   - vless-2103551019-2
   - vless-2107751883-2
   - vless-2107746201-2
+  - vless-2099425845
   - DIRECT
 rules:
 - MATCH,优选节点
