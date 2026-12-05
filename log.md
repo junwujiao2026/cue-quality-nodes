@@ -15,3 +15,4 @@
 | 2026-12-05 04:28 | 扩池到 750 个安全节点，保留 S/A 好节点 54 个，新增 NodesRadar v2ray 源 | Au1rxx + free18 + NodesRadar Trojan/v2ray | - |
 | 2026-12-05 01:08 | GitHub Action 定时更新 750 个安全节点 | Au1rxx + free18 + NodesRadar Trojan | - |
 | 2026-12-05 05:07 | 定时更新 750 个安全节点（保留 S/A 好节点 54/54） | Au1rxx + free18 + NodesRadar | - |
+| 2026-12-05 12:54 | GitHub Action 定时更新 729 个安全节点（保留 S/A 好节点 54/54） | Au1rxx + free18 + NodesRadar Trojan | - |
