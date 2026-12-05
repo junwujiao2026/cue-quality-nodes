@@ -133,12 +133,12 @@ def pin_sa54(selected, fresh_pool, fallback_uris):
                 seen.add(u); deduped.append(u)
     return deduped[:750], kept, swapped, missing
 
-def tcp_test(selected):
-    """Full-port TCP test from the Action runner (unrestricted egress).
-    Returns a one-line summary. Note: runner is outside China, so this proves
-    dead/alive globally, not GFW blocking in China."""
+def tcp_probe(uris):
+    """TCP-probe a URI list from the Action runner (unrestricted egress).
+    Returns {hostport: ms or None}. Note: runner is outside China, so this
+    proves dead/alive globally, not GFW blocking in China."""
     targets = {}
-    for u in selected:
+    for u in uris:
         hp = hostport(u)
         if hp:
             targets.setdefault(hp, u.split("://")[0])
@@ -148,25 +148,65 @@ def tcp_test(selected):
         t0 = time.time()
         try:
             with socket.create_connection((host, int(port)), timeout=4):
-                return hp, scheme, round((time.time() - t0) * 1000, 1)
+                return hp, round((time.time() - t0) * 1000, 1)
         except Exception:
-            return hp, scheme, None
-    results = []
+            return hp, None
+    out = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
-        results = list(ex.map(probe, targets.items()))
-    ok = [r for r in results if r[2] is not None]
+        for hp, ms in ex.map(probe, targets.items()):
+            out[hp] = ms
+    return out
+
+def tcp_test(selected):
+    """Returns (summary, results dict hostport->ms)."""
+    results = tcp_probe(selected)
+    ok = {hp: ms for hp, ms in results.items() if ms is not None}
     buckets = {"<150ms": 0, "150-300ms": 0, ">300ms": 0}
-    for _, _, ms in ok:
+    for ms in ok.values():
         if ms < 150: buckets["<150ms"] += 1
         elif ms < 300: buckets["150-300ms"] += 1
         else: buckets[">300ms"] += 1
-    sa_ok = sum(1 for hp, _, ms in results if hp in SA54_SET and ms is not None)
-    per = collections.Counter(s for _, s, ms in results if ms is not None)
+    sa_ok = sum(1 for hp, ms in results.items() if hp in SA54_SET and ms is not None)
+    scheme_by_hp = {}
+    for u in selected:
+        hp = hostport(u)
+        if hp:
+            scheme_by_hp.setdefault(hp, u.split("://")[0])
+    per = collections.Counter(scheme_by_hp[hp] for hp in ok)
     summary = (f"TCP测活（Action出口，全端口）: 通 {len(ok)}/{len(results)}，死 {len(results)-len(ok)}，"
                f"延迟 <150ms {buckets['<150ms']} / 150-300ms {buckets['150-300ms']} / >300ms {buckets['>300ms']}，"
                f"S/A好节点通 {sa_ok}/54，各协议通 {dict(per)}")
     print(summary)
-    return summary
+    return summary, results
+
+def drop_dead_and_topup(selected, safe_pool, results):
+    """Drop TCP-dead nodes and top back up to 750 with tested-alive fillers.
+    Exempt from dropping: hysteria2 (UDP-based, TCP test does not apply),
+    the locked S/A 54 endpoints, and nodes whose host:port cannot be parsed.
+    Returns (selected, dropped_count, topped_count)."""
+    def is_dead(u):
+        if u.startswith("hysteria2://"):
+            return False
+        hp = hostport(u)
+        if not hp or hp in SA54_SET:
+            return False
+        return hp in results and results[hp] is None
+    kept = [u for u in selected if not is_dead(u)]
+    dropped = len(selected) - len(kept)
+    topped = 0
+    if len(kept) < 750:
+        have = set(kept)
+        have_hp = {hostport(u) for u in kept}
+        candidates = [u for u in safe_pool if u not in have and hostport(u) not in have_hp][:400]
+        cand_results = tcp_probe(candidates) if candidates else {}
+        for u in candidates:
+            if len(kept) >= 750:
+                break
+            hp = hostport(u)
+            if u.startswith("hysteria2://") or hp is None or cand_results.get(hp) is not None:
+                kept.append(u); topped += 1
+    print(f"drop-dead: dropped {dropped}, topped up {topped}, final {len(kept)}")
+    return kept[:750], dropped, topped
 
 def main():
     all_uris = []
@@ -209,7 +249,9 @@ def main():
         print("no current all.txt for pin fallback:", e)
     selected, kept, swapped, missing = pin_sa54(selected, safe, fallback)
     print(f"S/A pinning: kept {kept}/54 (swapped in {swapped}), missing {missing}")
-    test_summary = tcp_test(selected)
+    test_summary, test_results = tcp_test(selected)
+    selected, dropped_n, topped_n = drop_dead_and_topup(selected, safe, test_results)
+    test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
