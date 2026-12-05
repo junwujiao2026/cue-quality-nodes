@@ -65,6 +65,13 @@ SA54 = [
 ]
 SA54_SET = set(SA54)
 
+# 住宅 IP 端点（2026-12-06 分类确认：台湾中华电信 + 香港 HKT 住宅宽带），与 S/A 54 同级锁定保留
+RESIDENTIAL4 = [
+    "free.fugui.lol:19482", "free.fugui.lol:47396", "free.fugui.lol:51283",
+    "6d889de6-tly2o0-tn28ki-mv7m.nw4.hyhuawei.com:443",
+]
+RES4_SET = set(RESIDENTIAL4)
+
 def hostport(u):
     try:
         p = urllib.parse.urlparse(u)
@@ -106,12 +113,12 @@ def pin_sa54(selected, fresh_pool, fallback_uris):
         scheme = uri.split("://")[0]
         idx = None
         for i in range(len(selected) - 1, -1, -1):
-            if selected[i].split("://")[0] == scheme and hostport(selected[i]) not in SA54_SET:
+            if selected[i].split("://")[0] == scheme and hostport(selected[i]) not in SA54_SET and hostport(selected[i]) not in RES4_SET:
                 idx = i
                 break
         if idx is None:
             for i in range(len(selected) - 1, -1, -1):
-                if hostport(selected[i]) not in SA54_SET:
+                if hostport(selected[i]) not in SA54_SET and hostport(selected[i]) not in RES4_SET:
                     idx = i
                     break
         if idx is None:
@@ -132,6 +139,51 @@ def pin_sa54(selected, fresh_pool, fallback_uris):
             if u not in seen:
                 seen.add(u); deduped.append(u)
     return deduped[:750], kept, swapped, missing
+
+def pin_residential(selected, fresh_pool, fallback_uris):
+    """Ensure the 4 residential endpoints stay in the pool (same pinning as S/A 54).
+    Returns (selected, kept, missing)."""
+    sel_hp = {}
+    for u in selected:
+        k = hostport(u)
+        if k:
+            sel_hp.setdefault(k, u)
+    src_by_hp = {}
+    for u in list(fresh_pool) + list(fallback_uris):
+        k = hostport(u)
+        if k in RES4_SET:
+            src_by_hp.setdefault(k, u)
+    kept = 0; missing = []
+    for hp in RESIDENTIAL4:
+        if hp in sel_hp:
+            kept += 1
+            continue
+        uri = src_by_hp.get(hp)
+        if not uri:
+            missing.append(hp)
+            continue
+        scheme = uri.split("://")[0]
+        idx = None
+        for i in range(len(selected) - 1, -1, -1):
+            if selected[i].split("://")[0] == scheme and hostport(selected[i]) not in SA54_SET and hostport(selected[i]) not in RES4_SET:
+                idx = i
+                break
+        if idx is None:
+            for i in range(len(selected) - 1, -1, -1):
+                if hostport(selected[i]) not in SA54_SET and hostport(selected[i]) not in RES4_SET:
+                    idx = i
+                    break
+        if idx is None:
+            missing.append(hp)
+            continue
+        selected[idx] = uri
+        sel_hp[hp] = uri
+        kept += 1
+    seen = set(); deduped = []
+    for u in selected:
+        if u not in seen:
+            seen.add(u); deduped.append(u)
+    return deduped, kept, missing
 
 def tcp_probe(uris):
     """TCP-probe a URI list from the Action runner (unrestricted egress).
@@ -188,7 +240,7 @@ def drop_dead_and_topup(selected, safe_pool, results):
         if u.startswith("hysteria2://"):
             return False
         hp = hostport(u)
-        if not hp or hp in SA54_SET:
+        if not hp or hp in SA54_SET or hp in RES4_SET:
             return False
         return hp in results and results[hp] is None
     kept = [u for u in selected if not is_dead(u)]
@@ -249,6 +301,8 @@ def main():
         print("no current all.txt for pin fallback:", e)
     selected, kept, swapped, missing = pin_sa54(selected, safe, fallback)
     print(f"S/A pinning: kept {kept}/54 (swapped in {swapped}), missing {missing}")
+    selected, res_kept, res_missing = pin_residential(selected, safe, fallback)
+    print(f"Residential pinning: kept {res_kept}/4, missing {res_missing}")
     test_summary, test_results = tcp_test(selected)
     selected, dropped_n, topped_n = drop_dead_and_topup(selected, safe, test_results)
     test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"

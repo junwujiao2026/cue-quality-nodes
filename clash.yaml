@@ -429,7 +429,7 @@ proxies:
   network: tcp
 - name: vless-2101605348
   type: vless
-  server: cloudzy.tvbs747.eu.cc
+  server: 162.159.198.1
   port: 443
   uuid: 3efb8794-e226-4e87-a3df-0eddf5f5b17d
   tls: true
@@ -500,7 +500,7 @@ proxies:
       Host: d18hybc8il36ui.cloudfront.net
 - name: vless-2105493644
   type: vless
-  server: cdn.plumstatic.com
+  server: 162.159.128.34
   port: 443
   uuid: c9c0a897-3a9a-461d-9185-50654ed88180
   tls: true
@@ -1015,7 +1015,7 @@ proxies:
   network: tcp
 - name: vless-2107751883
   type: vless
-  server: wryly-messiest.video-streams.org
+  server: 162.159.128.41
   port: 443
   uuid: 977a195d-42cd-4ebe-be36-19eb15ce79fb
   tls: true
@@ -1124,7 +1124,7 @@ proxies:
   network: tcp
 - name: vless-2103418629
   type: vless
-  server: 104.18.37.228
+  server: 159.65.94.176
   port: 8080
   uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
   fingerprint: chrome
@@ -1211,7 +1211,7 @@ proxies:
   network: tcp
 - name: vless-2107746201
   type: vless
-  server: wryly-messiest.video-streams.org
+  server: 162.159.128.113
   port: 443
   uuid: 390fbb61-cbb2-48b0-a429-8dc0895b8fe0
   tls: true
@@ -1373,7 +1373,7 @@ proxies:
   network: tcp
 - name: vless-2110104158
   type: vless
-  server: 104.21.68.62
+  server: 162.159.160.235
   port: 443
   uuid: c9c0a897-3a9a-461d-9185-50654ed88180
   tls: true
@@ -1437,7 +1437,7 @@ proxies:
   network: tcp
 - name: vless-2107751882
   type: vless
-  server: guessable-turnpikes.cdn-content.com
+  server: 162.159.128.90
   port: 443
   uuid: 977a195d-42cd-4ebe-be36-19eb15ce79fb
   tls: true
@@ -1582,7 +1582,7 @@ proxies:
   network: tcp
 - name: vless-2074129979
   type: vless
-  server: 104.16.10.2
+  server: 104.19.162.206
   port: 443
   uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
   tls: true
@@ -1723,7 +1723,7 @@ proxies:
   network: grpc
 - name: vless-2107741094
   type: vless
-  server: cdn2.plumstatic.com
+  server: 104.17.23.22
   port: 443
   uuid: c9c0a897-3a9a-461d-9185-50654ed88180
   tls: true
@@ -1747,7 +1747,7 @@ proxies:
   network: grpc
 - name: vless-2095953374
   type: vless
-  server: www.zoom.us
+  server: 198.41.223.58
   port: 443
   uuid: b19c62cc-f2c2-4895-aee1-978a0f58f8c8
   tls: true
@@ -2079,7 +2079,7 @@ proxies:
   network: grpc
 - name: vless-2110103163
   type: vless
-  server: 172.67.191.35
+  server: 104.19.39.92
   port: 443
   uuid: c9c0a897-3a9a-461d-9185-50654ed88180
   tls: true
@@ -2155,7 +2155,7 @@ proxies:
       Host: cdn.crackerbinam.org
 - name: vless-2107746202
   type: vless
-  server: guessable-turnpikes.cdn-content.com
+  server: 104.16.240.109
   port: 443
   uuid: 390fbb61-cbb2-48b0-a429-8dc0895b8fe0
   tls: true
@@ -2401,7 +2401,7 @@ proxies:
     path: /
 - name: 免费VPNttvgFJOE2Mm
   type: vless
-  server: ru05.abvpn.ru
+  server: 162.159.197.1
   port: 443
   uuid: a289a3d3-5833-4b28-8809-ae72898a98d0
   tls: true
@@ -2412,7 +2412,7 @@ proxies:
     path: /websocket
 - name: _美国 5
   type: vless
-  server: 172.66.0.172
+  server: 104.17.132.15
   port: 443
   uuid: e53eacb6-cd30-4964-a57c-febcb5151b98
   tls: true
@@ -2481,7 +2481,7 @@ proxies:
       Host: byyzz.pages.dev
 - name: _美国 10
   type: vless
-  server: saas.sin.fan
+  server: 91.107.166.243
   port: 2053
   uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
   tls: true
@@ -2504,7 +2504,7 @@ proxies:
     path: /
 - name: _印度
   type: vless
-  server: xray-dmr3b3hy-calm-maple-7.cloady.io
+  server: 104.17.149.188
   port: 443
   uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
   tls: true
@@ -2515,7 +2515,7 @@ proxies:
     path: /0175469f14317d82
 - name: _印度 2
   type: vless
-  server: xray-ikmqcro3-rapid-river-6.cloady.io
+  server: 104.19.146.222
   port: 443
   uuid: 213224a4-6cd1-b7f4-8bbc-4f50e5ed847b
   tls: true
@@ -2525,7 +2525,7 @@ proxies:
     path: /c54a815e676d9acc
 - name: _斯洛文尼亚
   type: vless
-  server: xray-bzvhnc.cranl.net
+  server: 104.17.173.105
   port: 443
   uuid: 3f7a9c1e-5b2d-4e8a-9f3c-6d4b8a1e2f07
   tls: true
@@ -3631,7 +3631,7 @@ proxies:
   network: grpc
 - name: _摩尔多瓦
   type: vless
-  server: assets.mediahubcorp.uk
+  server: 104.17.155.95
   port: 443
   uuid: 7a23916f-217d-4121-af44-b6f0f9ee31a6
   tls: true
@@ -5811,7 +5811,7 @@ proxies:
   network: tcp
 - name: vmess-613
   type: vmess
-  server: jp032006.ssgreen.org
+  server: 104.21.37.124
   port: 443
   uuid: d774e1a6-a606-4ca8-a9f5-ce311bb236e5
   alterId: 0
@@ -5823,7 +5823,7 @@ proxies:
     path: /wes
 - name: vmess-614
   type: vmess
-  server: jp032011.ssgreen.org
+  server: 104.17.149.217
   port: 443
   uuid: 901145de-ec56-4e5c-babd-44ab7a0b633d
   alterId: 0
