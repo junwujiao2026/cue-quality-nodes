@@ -3,8 +3,12 @@
 pick 750 safe nodes (VLESS 355, SS 291, VMess 83, Hy2 15, Trojan 6), regenerate subscriptions.
 S/A pinning: the 54 screened-good endpoints from Issue #1 are kept whenever still available
 (fresh pull first, else the current all.txt in this checkout).
+Residential pinning: the 4 confirmed residential endpoints are kept the same way.
+CF优选 swap: after pinning, Cloudflare-compatible nodes (CF anycast server, or domain +
+ws/grpc + TLS; never reality, never the pinned endpoints) get their server swapped to a
+same-port BestCF优选 candidate; if the BestCF lists cannot be fetched the swap is skipped.
 Runs on GitHub, no Phoenix tokens, no approval needed."""
-import base64, json, pathlib, re, urllib.parse, urllib.request, collections, datetime, sys, socket, time, concurrent.futures
+import base64, ipaddress, json, pathlib, re, urllib.parse, urllib.request, collections, datetime, sys, socket, time, concurrent.futures
 try:
     import yaml
 except ImportError:
@@ -185,6 +189,172 @@ def pin_residential(selected, fresh_pool, fallback_uris):
             seen.add(u); deduped.append(u)
     return deduped, kept, missing
 
+# BestCF 优选源（2026-12-06 实测：cfyes/wetest 半小时级更新，vps789 每半小时监测，
+# tiancheng 早中晚更新）；任一拉取失败只跳过该源，全部失败则跳过换入，绝不中断主流程
+BESTCF_SOURCES = [
+    "https://bestcf.pages.dev/cfyes/ipv4.txt",
+    "https://bestcf.pages.dev/wetest/ipv4.txt",
+    "https://bestcf.pages.dev/vps789/top100.txt",
+    "https://bestcf.pages.dev/tiancheng/all.txt",
+]
+CF_ANYCAST_NETS = [ipaddress.ip_network(c) for c in [
+    "104.16.0.0/13", "104.24.0.0/14", "172.64.0.0/13", "162.159.0.0/16",
+    "188.114.96.0/20", "198.41.128.0/17", "103.21.244.0/22", "103.22.200.0/22",
+    "103.31.4.0/22", "141.101.64.0/18", "108.162.192.0/18", "190.93.240.0/20",
+    "197.234.240.0/22",
+]]
+
+def fetch_bestcf_candidates():
+    """BestCF 名单每行 'host:port#备注'，返回 {port: [host,...]} 去重候选池（IP 或域名）。"""
+    pools = collections.defaultdict(list)
+    seen = set()
+    for url in BESTCF_SOURCES:
+        try:
+            txt = fetch(url)
+        except Exception as e:
+            print("bestcf fetch failed", url, e)
+            continue
+        for line in txt.splitlines():
+            line = line.strip().split("#", 1)[0].strip()
+            if not line:
+                continue
+            if line.startswith("[") and "]:" in line:  # [IPv6]:port
+                host, _, port = line[1:].partition("]:")
+            elif line.count(":") == 1:
+                host, _, port = line.partition(":")
+            else:
+                continue
+            host = host.strip()
+            try:
+                port = int(port.strip())
+            except Exception:
+                continue
+            if not host or (host, port) in seen:
+                continue
+            seen.add((host, port))
+            pools[port].append(host)
+    return dict(pools)
+
+def _is_ip(host):
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except Exception:
+        return False
+
+def _is_cf_anycast(host):
+    try:
+        ip = ipaddress.ip_address(host)
+    except Exception:
+        return False
+    return ip.version == 4 and any(ip in net for net in CF_ANYCAST_NETS)
+
+def _cf_swappable(u):
+    """(host, port) if u is a Cloudflare-compatible vless/trojan/vmess URI eligible for
+    the BestCF优选 swap, else None. Never: reality nodes, S/A 54, residential 4."""
+    hp = hostport(u)
+    if not hp or hp in SA54_SET or hp in RES4_SET:
+        return None
+    p = urllib.parse.urlparse(u)
+    if p.scheme == "vmess":
+        try:
+            data = json.loads(base64.b64decode(p.netloc + "=" * (-len(p.netloc) % 4)).decode())
+            host = str(data.get("add", ""))
+            port = int(data.get("port", 0))
+        except Exception:
+            return None
+        if not host or not port:
+            return None
+        if _is_cf_anycast(host):
+            return host, port
+        if not _is_ip(host) and str(data.get("net", "")).lower() in ("ws", "grpc") and str(data.get("tls", "")).lower() == "tls":
+            return host, port
+        return None
+    if p.scheme not in ("vless", "trojan"):
+        return None
+    try:
+        if p.hostname is None or p.port is None:
+            return None
+    except Exception:
+        return None
+    q = {k: v[0] for k, v in urllib.parse.parse_qs(p.query).items()}
+    if q.get("security", "").lower() == "reality":
+        return None
+    host = p.hostname
+    if _is_cf_anycast(host):
+        return host, p.port
+    if not _is_ip(host) and q.get("type", "").lower() in ("ws", "grpc") and q.get("security", "").lower() == "tls":
+        return host, p.port
+    return None
+
+def _swap_server(u, new_host):
+    """Return u with its server replaced by new_host (port unchanged).
+    If the original server was a domain and no sni is set, sni := original domain.
+    All other params are preserved verbatim. Returns None if it cannot be rebuilt."""
+    p = urllib.parse.urlparse(u)
+    if p.scheme == "vmess":
+        try:
+            data = json.loads(base64.b64decode(p.netloc + "=" * (-len(p.netloc) % 4)).decode())
+        except Exception:
+            return None
+        orig = str(data.get("add", ""))
+        data["add"] = new_host
+        if orig and not _is_ip(orig) and not data.get("sni"):
+            data["sni"] = orig
+        frag = ("#" + p.fragment) if p.fragment else ""
+        return "vmess://" + base64.b64encode(json.dumps(data, separators=(",", ":")).encode()).decode() + frag
+    try:
+        port = p.port
+    except Exception:
+        return None
+    if port is None:
+        return None
+    orig = p.hostname or ""
+    q = {k: v[0] for k, v in urllib.parse.parse_qs(p.query).items()}
+    query = p.query
+    if orig and not _is_ip(orig) and "sni" not in q:
+        query = (query + "&" if query else "") + "sni=" + urllib.parse.quote(orig, safe="")
+    userinfo = (p.netloc.rsplit("@", 1)[0] + "@") if "@" in p.netloc else ""
+    hostpart = f"[{new_host}]" if ":" in new_host else new_host
+    return urllib.parse.urlunsplit((p.scheme, f"{userinfo}{hostpart}:{port}", p.path, query, p.fragment))
+
+def cf_swap(selected):
+    """Swap Cloudflare-compatible nodes' servers to BestCF优选 candidates of the same
+    port (round-robin). Returns (selected, swapped_count). On any fetch failure the
+    original selection is returned unchanged with 0 — the swap never fails the update."""
+    try:
+        pools = fetch_bestcf_candidates()
+    except Exception as e:
+        print("CF优选换入跳过：候选拉取异常", e)
+        return selected, 0
+    if not pools:
+        print("CF优选换入跳过：候选池为空")
+        return selected, 0
+    print("CF优选候选池（端口: 候选数）:", {port: len(hosts) for port, hosts in sorted(pools.items())})
+    counters = collections.Counter()
+    out = []
+    swapped = 0
+    for u in selected:
+        done = False
+        try:
+            target = _cf_swappable(u)
+            if target:
+                cands = pools.get(target[1])
+                if cands:
+                    new_host = cands[counters[target[1]] % len(cands)]
+                    counters[target[1]] += 1
+                    nu = _swap_server(u, new_host)
+                    if nu and nu != u:
+                        out.append(nu)
+                        swapped += 1
+                        done = True
+        except Exception:
+            done = False
+        if not done:
+            out.append(u)
+    print(f"CF优选换入：{swapped} 个节点")
+    return out, swapped
+
 def tcp_probe(uris):
     """TCP-probe a URI list from the Action runner (unrestricted egress).
     Returns {hostport: ms or None}. Note: runner is outside China, so this
@@ -303,6 +473,7 @@ def main():
     print(f"S/A pinning: kept {kept}/54 (swapped in {swapped}), missing {missing}")
     selected, res_kept, res_missing = pin_residential(selected, safe, fallback)
     print(f"Residential pinning: kept {res_kept}/4, missing {res_missing}")
+    selected, cf_swapped = cf_swap(selected)
     test_summary, test_results = tcp_test(selected)
     selected, dropped_n, topped_n = drop_dead_and_topup(selected, safe, test_results)
     test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"
@@ -390,7 +561,7 @@ def main():
         f.write(header)
         for u in selected: f.write(f"{u}\n")
     now=datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54）；{test_summary} | Au1rxx + free18 + NodesRadar Trojan | - |\n")
+    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54，住宅节点 {res_kept}/4，CF优选换入 {cf_swapped} 个）；{test_summary} | Au1rxx + free18 + NodesRadar Trojan + BestCF优选 | - |\n")
     print(f"done: {len(proxies)} proxies")
 
 if __name__=="__main__": main()
