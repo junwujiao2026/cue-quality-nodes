@@ -41,6 +41,20 @@
 2. 打开 V2RayN →「订阅」→「订阅设置」→「添加」。
 3. 粘贴链接保存后，点「更新订阅」拉取节点。
 
+## 🏠 住宅订阅（小火箭）
+
+从池子里按 IP 归属证据（ASN / ISP / RDAP / 反向 DNS / IP 类型库）筛出的住宅 ISP 倾向节点，专供 iPhone 小火箭使用。住宅属性只认证据、不认节点名字；最终以 iPhone 实测为准。当前分层（2026-12-06 按最新 750 节点池刷新）：
+
+| 文件 | 说明 | 当前数量 |
+|---|---|---|
+| [iphone-shadowrocket-residential.txt](https://raw.githubusercontent.com/junwujiao2026/cue-quality-nodes/main/iphone-shadowrocket-residential.txt) | **默认住宅池**：住宅证据 + iPhone 实测双达标才进 | 0 个（逐节点 iPhone 实测记录还没攒起来，达标后自动入池） |
+| [iphone-shadowrocket-candidate.txt](https://raw.githubusercontent.com/junwujiao2026/cue-quality-nodes/main/iphone-shadowrocket-candidate.txt) | **候选池**：住宅证据硬（中华电信、HKT、HKBN、SK Broadband、韩国电信、AT&T 等消费级 ISP），等 iPhone 逐个验证 | 30 个节点 / 27 个端点 |
+| [iphone-shadowrocket-observe.txt](https://raw.githubusercontent.com/junwujiao2026/cue-quality-nodes/main/iphone-shadowrocket-observe.txt) | **观察池**：住宅属性未知，或只有远程测活记录 | 31 个节点 / 29 个端点 |
+
+- 明显的数据中心、云厂商、托管商和被标记为公共代理的 IP 不进以上三层（本轮共排除 671 个端点）。
+- 候选池里的住宅节点统一改名为 **住宅｜<国家><编号>**（如 `住宅｜台湾01`、`住宅｜香港02`），一眼可辨；只改名字，连接参数不变。国家按 GeoIP 证据标注，不按原节点名猜。
+- 审查明细见 [residential-review.json](residential-review.json)：每个端点的 IP 类型、ASN/组织、评分与证据来源（已脱敏，不含完整节点 URI 和凭据）。少数节点有单库标记冲突，已在审查文件中标 `needs_review`，不强行归类。
+
 ## 🔧 节点池怎么维护
 
 - **来源**：Au1rxx、free18、NodesRadar 等公开源，加 Telegram 频道候选、住宅候选和自建 CF 优选节点。
