@@ -16,3 +16,4 @@
 | 2026-12-05 01:08 | GitHub Action 定时更新 750 个安全节点 | Au1rxx + free18 + NodesRadar Trojan | - |
 | 2026-12-05 05:07 | 定时更新 750 个安全节点（保留 S/A 好节点 54/54） | Au1rxx + free18 + NodesRadar | - |
 | 2026-12-05 12:54 | GitHub Action 定时更新 729 个安全节点（保留 S/A 好节点 54/54） | Au1rxx + free18 + NodesRadar Trojan | - |
+| 2026-12-05 15:34 | GitHub Action 定时更新 740 个安全节点（保留 S/A 好节点 54/54）；TCP测活（Action出口，全端口）: 通 590/678，死 88，延迟 <150ms 390 / 150-300ms 163 / >300ms 37，S/A好节点通 54/54，各协议通 {'vless': 251, 'ss': 249, 'vmess': 81, 'hysteria2': 2, 'trojan': 7} | Au1rxx + free18 + NodesRadar Trojan | - |
