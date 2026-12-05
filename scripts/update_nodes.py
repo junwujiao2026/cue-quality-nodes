@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """GitHub Action version: fetch Au1rxx + free18 + NodesRadar Trojan, dedup safe-first,
 pick 750 safe nodes (VLESS 355, SS 291, VMess 83, Hy2 15, Trojan 6), regenerate subscriptions.
+S/A pinning: the 54 screened-good endpoints from Issue #1 are kept whenever still available
+(fresh pull first, else the current all.txt in this checkout).
 Runs on GitHub, no Phoenix tokens, no approval needed."""
 import base64, json, pathlib, re, urllib.parse, urllib.request, collections, datetime, sys
 try:
@@ -43,6 +45,94 @@ def flag_reason(u):
         except Exception: pass
     return reasons
 
+# 筛查 Issue #1（2026-12-05 03:37-03:43）综合 S/A 端点：S 25 + A 29 = 54，仅 host:port
+SA54 = [
+    "108.181.133.138:443", "108.181.88.2:443", "134.195.196.211:18000", "138.199.42.68:8080",
+    "149.40.57.134:19999", "15.204.247.244:443", "169.197.140.247:19999", "172.111.36.123:19999",
+    "185.215.132.9:19999", "185.230.230.18:19999", "193.151.160.9:19999", "193.151.163.18:19999",
+    "38.107.226.140:19999", "38.121.43.18:19999", "38.121.43.231:19999", "38.22.17.129:19999",
+    "38.22.17.219:19999", "38.64.138.135:19999", "38.91.107.19:19999", "38.91.107.57:19999",
+    "45.86.51.18:19999", "66.163.125.120:19999", "67.220.85.46:18000", "67.220.95.3:18000",
+    "84.20.27.183:19999",
+    "108.181.9.202:443", "137.184.89.151:19999", "142.202.51.22:19999", "151.241.19.29:19999",
+    "162.251.62.31:19999", "169.197.142.68:19999", "173.244.56.6:443", "173.244.56.9:443",
+    "178.83.185.156:8080", "185.176.206.9:19999", "193.29.139.168:8080", "193.29.139.235:443",
+    "198.46.171.187:23331", "23.162.200.198:18000", "38.109.228.110:19999", "38.114.120.221:19999",
+    "38.143.66.146:19999", "38.91.107.188:19999", "62.210.101.87:19327", "67.220.73.247:443",
+    "79.137.99.183:19999", "82.38.31.165:443", "82.38.31.186:8080", "82.38.31.194:8080",
+    "82.38.31.213:8080", "82.38.31.46:8080", "82.38.31.49:8080", "84.17.41.2:18000",
+    "95.215.201.18:19999",
+]
+SA54_SET = set(SA54)
+
+def hostport(u):
+    try:
+        p = urllib.parse.urlparse(u)
+        if p.scheme == "vmess":
+            d = json.loads(base64.b64decode(p.netloc + "=" * (-len(p.netloc) % 4)).decode())
+            return f"{d.get('add')}:{d.get('port')}"
+        if p.hostname is None:
+            return None
+        return f"{p.hostname}:{p.port}"
+    except Exception:
+        return None
+
+def pin_sa54(selected, fresh_pool, fallback_uris):
+    """Ensure the 54 S/A endpoints stay in the pool. Returns (selected, kept, swapped, missing)."""
+    sel_hp = {}
+    for u in selected:
+        k = hostport(u)
+        if k:
+            sel_hp.setdefault(k, u)
+    fresh_by_hp = {}
+    for u in fresh_pool:
+        k = hostport(u)
+        if k in SA54_SET:
+            fresh_by_hp.setdefault(k, u)
+    fb_by_hp = {}
+    for u in fallback_uris:
+        k = hostport(u)
+        if k in SA54_SET:
+            fb_by_hp.setdefault(k, u)
+    kept = 0; swapped = 0; missing = []
+    for hp in SA54:
+        if hp in sel_hp:
+            kept += 1
+            continue
+        uri = fresh_by_hp.get(hp) or fb_by_hp.get(hp)
+        if not uri:
+            missing.append(hp)
+            continue
+        scheme = uri.split("://")[0]
+        idx = None
+        for i in range(len(selected) - 1, -1, -1):
+            if selected[i].split("://")[0] == scheme and hostport(selected[i]) not in SA54_SET:
+                idx = i
+                break
+        if idx is None:
+            for i in range(len(selected) - 1, -1, -1):
+                if hostport(selected[i]) not in SA54_SET:
+                    idx = i
+                    break
+        if idx is None:
+            missing.append(hp)
+            continue
+        selected[idx] = uri
+        sel_hp[hp] = uri
+        kept += 1
+        swapped += 1
+    seen = set(); deduped = []
+    for u in selected:
+        if u not in seen:
+            seen.add(u); deduped.append(u)
+    if len(deduped) < 750:
+        for u in fresh_pool:
+            if len(deduped) >= 750:
+                break
+            if u not in seen:
+                seen.add(u); deduped.append(u)
+    return deduped[:750], kept, swapped, missing
+
 def main():
     all_uris = []
     for url in SOURCES:
@@ -76,6 +166,14 @@ def main():
         rest=[u for u in safe if u not in selected]; selected.extend(rest[:750-len(selected)])
     selected=selected[:750]
     print("selected", len(selected), collections.Counter([x.split("://")[0] for x in selected]))
+    # S/A pinning: fallback = current all.txt in this checkout (pre-refresh batch)
+    fallback = []
+    try:
+        fallback.extend([l.strip() for l in open(REPO/"all.txt") if l.strip()])
+    except Exception as e:
+        print("no current all.txt for pin fallback:", e)
+    selected, kept, swapped, missing = pin_sa54(selected, safe, fallback)
+    print(f"S/A pinning: kept {kept}/54 (swapped in {swapped}), missing {missing}")
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
@@ -160,7 +258,7 @@ def main():
         f.write(header)
         for u in selected: f.write(f"{u}\n")
     now=datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点 | Au1rxx + free18 + NodesRadar Trojan | - |\n")
+    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54） | Au1rxx + free18 + NodesRadar Trojan | - |\n")
     print(f"done: {len(proxies)} proxies")
 
 if __name__=="__main__": main()

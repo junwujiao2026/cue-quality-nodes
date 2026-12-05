@@ -14,3 +14,4 @@
 | 2026-12-05 04:25 | 筛查 Issue #1 应用：保留 S/A 好节点 54 个（S25/A29），其余用新拉节点补回 600 个 | a8aa 快照 + 最新 main + Au1rxx/free18 | - |
 | 2026-12-05 04:28 | 扩池到 750 个安全节点，保留 S/A 好节点 54 个，新增 NodesRadar v2ray 源 | Au1rxx + free18 + NodesRadar Trojan/v2ray | - |
 | 2026-12-05 01:08 | GitHub Action 定时更新 750 个安全节点 | Au1rxx + free18 + NodesRadar Trojan | - |
+| 2026-12-05 05:07 | 定时更新 750 个安全节点（保留 S/A 好节点 54/54） | Au1rxx + free18 + NodesRadar | - |
