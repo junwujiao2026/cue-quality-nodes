@@ -4,7 +4,7 @@ pick 750 safe nodes (VLESS 355, SS 291, VMess 83, Hy2 15, Trojan 6), regenerate 
 S/A pinning: the 54 screened-good endpoints from Issue #1 are kept whenever still available
 (fresh pull first, else the current all.txt in this checkout).
 Runs on GitHub, no Phoenix tokens, no approval needed."""
-import base64, json, pathlib, re, urllib.parse, urllib.request, collections, datetime, sys
+import base64, json, pathlib, re, urllib.parse, urllib.request, collections, datetime, sys, socket, time, concurrent.futures
 try:
     import yaml
 except ImportError:
@@ -133,6 +133,41 @@ def pin_sa54(selected, fresh_pool, fallback_uris):
                 seen.add(u); deduped.append(u)
     return deduped[:750], kept, swapped, missing
 
+def tcp_test(selected):
+    """Full-port TCP test from the Action runner (unrestricted egress).
+    Returns a one-line summary. Note: runner is outside China, so this proves
+    dead/alive globally, not GFW blocking in China."""
+    targets = {}
+    for u in selected:
+        hp = hostport(u)
+        if hp:
+            targets.setdefault(hp, u.split("://")[0])
+    def probe(item):
+        hp, scheme = item
+        host, _, port = hp.rpartition(":")
+        t0 = time.time()
+        try:
+            with socket.create_connection((host, int(port)), timeout=4):
+                return hp, scheme, round((time.time() - t0) * 1000, 1)
+        except Exception:
+            return hp, scheme, None
+    results = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
+        results = list(ex.map(probe, targets.items()))
+    ok = [r for r in results if r[2] is not None]
+    buckets = {"<150ms": 0, "150-300ms": 0, ">300ms": 0}
+    for _, _, ms in ok:
+        if ms < 150: buckets["<150ms"] += 1
+        elif ms < 300: buckets["150-300ms"] += 1
+        else: buckets[">300ms"] += 1
+    sa_ok = sum(1 for hp, _, ms in results if hp in SA54_SET and ms is not None)
+    per = collections.Counter(s for _, s, ms in results if ms is not None)
+    summary = (f"TCP测活（Action出口，全端口）: 通 {len(ok)}/{len(results)}，死 {len(results)-len(ok)}，"
+               f"延迟 <150ms {buckets['<150ms']} / 150-300ms {buckets['150-300ms']} / >300ms {buckets['>300ms']}，"
+               f"S/A好节点通 {sa_ok}/54，各协议通 {dict(per)}")
+    print(summary)
+    return summary
+
 def main():
     all_uris = []
     for url in SOURCES:
@@ -174,6 +209,7 @@ def main():
         print("no current all.txt for pin fallback:", e)
     selected, kept, swapped, missing = pin_sa54(selected, safe, fallback)
     print(f"S/A pinning: kept {kept}/54 (swapped in {swapped}), missing {missing}")
+    test_summary = tcp_test(selected)
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
@@ -258,7 +294,7 @@ def main():
         f.write(header)
         for u in selected: f.write(f"{u}\n")
     now=datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54） | Au1rxx + free18 + NodesRadar Trojan | - |\n")
+    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54）；{test_summary} | Au1rxx + free18 + NodesRadar Trojan | - |\n")
     print(f"done: {len(proxies)} proxies")
 
 if __name__=="__main__": main()
