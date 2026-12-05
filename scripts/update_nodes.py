@@ -11,6 +11,11 @@ batch for that run; a dead candidate stays in the file and is retested next run.
 Telegram candidates: scripts/telegram_candidates.txt (top150 nodes mined from public
 Telegram channels 2026-12-06) gets exactly the same treatment as the residential
 candidates; both files form one merged candidate pool with per-file endpoint sets.
+Three-strike rule (Jhon 2026-12-06): a candidate endpoint that tests dead in 3
+consecutive update cycles is permanently removed from its candidates file — no
+indefinite retention. Strike counts persist in scripts/dead_strikes.json (committed
+by the workflow); an alive test resets the count. One or two deads only skip the
+round. S/A 54 and the residential 4 are not candidates and never gain strikes.
 CF优选 swap: after pinning, Cloudflare-compatible nodes (CF anycast server, or domain +
 ws/grpc + TLS; never reality, never the pinned endpoints) get their server swapped to a
 same-port BestCF优选 candidate; if the BestCF lists cannot be fetched the swap is skipped.
@@ -134,6 +139,72 @@ def load_residential_candidates():
 
 RES_CANDIDATES, RES_CAND_SET = load_residential_candidates()
 TG_CANDIDATES, TG_CAND_SET = load_candidates_file(TG_CANDIDATES_FILE, "TG候选")
+
+# 三振状态：{endpoint "host:port": 连续测活失败轮数}，由工作流随批提交持久化
+STRIKES_FILE = pathlib.Path(__file__).resolve().parent / "dead_strikes.json"
+
+def load_strikes():
+    """Load the three-strike state. Missing/corrupt file = empty state; never raises."""
+    try:
+        data = json.loads(STRIKES_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            return {str(k): int(v) for k, v in data.items() if str(k)}
+    except Exception as e:
+        print("三振状态读取失败，按空状态处理:", e)
+    return {}
+
+def save_strikes(strikes):
+    """Persist the three-strike state. Write failure is logged, never fatal."""
+    try:
+        STRIKES_FILE.write_text(json.dumps(strikes, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    except Exception as e:
+        print("三振状态写入失败（不中断）:", e)
+
+def prune_candidates_file(path, retired_eps):
+    """Permanently remove retired (3-strike) endpoints' URIs from a candidates file
+    on disk. Preserves the # header lines and refreshes the counts in the header
+    (条 URI / 个端点 / 个唯一IP） when present. Returns URIs removed; never raises."""
+    if path is None or not retired_eps:
+        return 0
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except Exception as e:
+        print("候选文件重写失败（读取）:", path, e)
+        return 0
+    kept_lines = []
+    removed = 0
+    for line in lines:
+        s = line.strip()
+        if s and not s.startswith("#"):
+            if hostport(s.replace("hy2://", "hysteria2://")) in retired_eps:
+                removed += 1
+                continue
+        kept_lines.append(line)
+    if not removed:
+        return 0
+    n_uris = 0; eps_left = set(); ips_left = set()
+    for line in kept_lines:
+        s = line.strip()
+        if s and not s.startswith("#"):
+            n_uris += 1
+            hp = hostport(s.replace("hy2://", "hysteria2://"))
+            if hp:
+                eps_left.add(hp)
+                ips_left.add(hp.rpartition(":")[0])
+    def _fix_header(line):
+        if not line.strip().startswith("#"):
+            return line
+        line = re.sub(r"\d+\s*条\s*URI", f"{n_uris} 条 URI", line)
+        line = re.sub(r"共\s*\d+\s*条", f"共 {n_uris} 条", line)
+        line = re.sub(r"\d+\s*个端点", f"{len(eps_left)} 个端点", line)
+        line = re.sub(r"\d+\s*个唯一IP", f"{len(ips_left)} 个唯一IP", line)
+        return line
+    try:
+        path.write_text("\n".join(_fix_header(l) for l in kept_lines) + "\n", encoding="utf-8")
+    except Exception as e:
+        print("候选文件重写失败（写入）:", path, e)
+        return 0
+    return removed
 
 def pin_sa54(selected, fresh_pool, fallback_uris):
     """Ensure the 54 S/A endpoints stay in the pool. Returns (selected, kept, swapped, missing)."""
@@ -452,12 +523,19 @@ def drop_dead_and_topup(selected, safe_pool, results, cand_groups=()):
     """Drop TCP-dead nodes and top back up to 750 with tested-alive fillers.
     Exempt from dropping: hysteria2 (UDP-based, TCP test does not apply),
     the locked S/A 54 endpoints, and nodes whose host:port cannot be parsed.
-    Candidates (cand_groups: list of (label, uris, endpoint_set) — residential
-    and Telegram files, identical semantics) are NOT exempt: they must pass the
-    TCP test, but an alive candidate is pinned into the final batch (protected
-    from the 750 cap, like S/A 54 / residential 4); a dead candidate is skipped
-    this run and retested next run from its candidates file.
-    Returns (selected, dropped, topped, stats) with
+    Candidates (cand_groups: list of (label, uris, endpoint_set[, file_path]) —
+    residential and Telegram files, identical semantics) are NOT exempt: they
+    must pass the TCP test, but an alive candidate is pinned into the final
+    batch (protected from the 750 cap, like S/A 54 / residential 4); a dead
+    candidate is skipped this run and retested next run from its candidates
+    file — except under the three-strike rule: an endpoint tested dead in 3
+    consecutive cycles is retired permanently (its URIs are removed from the
+    in-memory set and pruned from its candidates file on disk; strike state
+    persists in scripts/dead_strikes.json). An alive test resets the strike
+    count; untested endpoints gain no strike. Hysteria2 candidates follow the
+    UDP rule (count as alive, never gain strikes); S/A 54 / residential 4
+    endpoints never gain strikes.
+    Returns (selected, dropped, topped, stats, retired_count) with
     stats = [(label, total_endpoints, alive_endpoints, included_endpoints)]."""
     def is_dead(u):
         if u.startswith("hysteria2://"):
@@ -469,10 +547,10 @@ def drop_dead_and_topup(selected, safe_pool, results, cand_groups=()):
     kept = [u for u in selected if not is_dead(u)]
     dropped = len(selected) - len(kept)
     # --- candidate groups: probe endpoints not covered by `results`, pin alive ones ---
-    groups = [(label, list(uris), set(eps)) for label, uris, eps in cand_groups]
-    cand_uris = [u for _, uris, _ in groups for u in uris]
+    groups = [(g[0], list(g[1]), set(g[2]), (g[3] if len(g) > 3 else None)) for g in cand_groups]
+    cand_uris = [u for _, uris, _, _ in groups for u in uris]
     all_cand_eps = set()
-    for _, _, eps in groups:
+    for _, _, eps, _ in groups:
         all_cand_eps |= eps
     have = set(kept)
     have_hp = {hostport(u) for u in kept}
@@ -514,14 +592,48 @@ def drop_dead_and_topup(selected, safe_pool, results, cand_groups=()):
     kept = kept[:750]
     final_hp = {hostport(u) for u in kept}
     stats = []
-    for label, _, eps in groups:
+    for label, _, eps, _ in groups:
         alive_n = sum(1 for hp in eps if cand_alive(hp))
         included = sum(1 for hp in eps if hp in final_hp)
         stats.append((label, len(eps), alive_n, included))
+    # --- three-strike rule: candidate endpoint dead 3 cycles in a row retires ---
+    def cand_verdict(hp):
+        # True = tested alive this run, False = tested dead, None = not tested
+        if hp in hy2_eps:
+            return True
+        if hp in allres:
+            return allres[hp] is not None
+        if hp in final_hp:
+            return True
+        return None
+    strikes = load_strikes()
+    retired_by_group = {}
+    for gi, (label, uris, eps, path) in enumerate(groups):
+        for hp in eps:
+            if hp in SA54_SET or hp in RES4_SET:
+                continue  # locked sets are not candidates; never gain strikes
+            v = cand_verdict(hp)
+            if v is True:
+                strikes.pop(hp, None)
+            elif v is False:
+                n = int(strikes.get(hp, 0)) + 1
+                if n >= 3:
+                    retired_by_group.setdefault(gi, set()).add(hp)
+                    strikes.pop(hp, None)
+                else:
+                    strikes[hp] = n
+    retired_total = 0
+    for gi, reps in retired_by_group.items():
+        label, uris, eps, path = groups[gi]
+        removed_uris = prune_candidates_file(path, reps)
+        retired_total += len(reps)
+        groups[gi] = (label, [u for u in uris if hostport(u) not in reps], eps - reps, path)
+        print(f"三振：{label} 有 {len(reps)} 个端点连续 3 轮测活失败，永久移除（候选文件删 URI {removed_uris} 条）")
+    save_strikes(strikes)
     stat_txt = "；".join(f"{label} {t} 个，测活通 {a} 个，已纳入 {i} 个" for label, t, a, i in stats)
-    print(f"drop-dead: dropped {dropped}, topped up {topped}, final {len(kept)}"
+    print(f"drop-dead: dropped {dropped}, topped up {topped}, final {len(kept)}, retired {retired_total}"
           + (f"；{stat_txt}" if stat_txt else ""))
-    return kept, dropped, topped, stats
+    return kept, dropped, topped, stats, retired_total
 
 def main():
     all_uris = []
@@ -577,10 +689,11 @@ def main():
     print(f"Residential pinning: kept {res_kept}/4, missing {res_missing}")
     selected, cf_swapped = cf_swap(selected)
     test_summary, test_results = tcp_test(selected)
-    selected, dropped_n, topped_n, cand_stats = drop_dead_and_topup(selected, safe, test_results, [("住宅候选", RES_CANDIDATES, RES_CAND_SET), ("TG候选", TG_CANDIDATES, TG_CAND_SET)])
+    selected, dropped_n, topped_n, cand_stats, retired_n = drop_dead_and_topup(selected, safe, test_results, [("住宅候选", RES_CANDIDATES, RES_CAND_SET, CANDIDATES_FILE), ("TG候选", TG_CANDIDATES, TG_CAND_SET, TG_CANDIDATES_FILE)])
     test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"
     for _label, _t, _a, _i in cand_stats:
         test_summary += f"；{_label} {_t} 个，测活通 {_a} 个，已纳入 {_i} 个"
+    test_summary += f"；三振扔掉 {retired_n} 个"
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
