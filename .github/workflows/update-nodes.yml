@@ -19,6 +19,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add clash.yaml v2ray-base64.txt all.txt shadowrocket.txt verified.txt raw.txt log.md scripts/dead_strikes.json scripts/residential_candidates.txt scripts/telegram_candidates.txt
+          git add clash.yaml v2ray-base64.txt all.txt shadowrocket.txt verified.txt raw.txt log.md scripts/dead_strikes.json scripts/residential_candidates.txt scripts/telegram_candidates.txt scripts/cf_candidates.txt
           git diff --cached --quiet || git commit -m "Action: update 600 safe nodes"
           git push
