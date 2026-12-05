@@ -11,6 +11,11 @@ batch for that run; a dead candidate stays in the file and is retested next run.
 Telegram candidates: scripts/telegram_candidates.txt (top150 nodes mined from public
 Telegram channels 2026-12-06) gets exactly the same treatment as the residential
 candidates; both files form one merged candidate pool with per-file endpoint sets.
+CF candidates: scripts/cf_candidates.txt (16 VLESS nodes from Jhon's public Cloudflare
+account edgetunnel, musetest.kdns.fr, added 2026-12-06) gets exactly the same treatment
+again. CF cap (Jhon 2026-12-06): CF-fronted nodes in the final batch — identified the
+same way cf_swap identifies them — must never exceed 300 in total; if they would, CF
+candidates are trimmed last-in-first-out until within the cap.
 Three-strike rule (Jhon 2026-12-06): a candidate endpoint that tests dead in 3
 consecutive update cycles is permanently removed from its candidates file — no
 indefinite retention. Strike counts persist in scripts/dead_strikes.json (committed
@@ -102,8 +107,10 @@ def hostport(u):
 
 # 候选文件（每轮并入候选池测活，通的锁定纳入，死的留文件下轮重测）：
 # 住宅候选（境外，2026-12-06 分类确认）+ TG候选（Telegram 公开频道 top150，2026-12-06）
+# + CF候选（公共 Cloudflare 账号 edgetunnel 16 节点，2026-12-06）
 CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "residential_candidates.txt"
 TG_CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "telegram_candidates.txt"
+CF_CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "cf_candidates.txt"
 
 def load_candidates_file(path, label):
     """Load a candidates file (one URI per line, # comments).
@@ -139,6 +146,7 @@ def load_residential_candidates():
 
 RES_CANDIDATES, RES_CAND_SET = load_residential_candidates()
 TG_CANDIDATES, TG_CAND_SET = load_candidates_file(TG_CANDIDATES_FILE, "TG候选")
+CF_CANDIDATES, CF_CAND_SET = load_candidates_file(CF_CANDIDATES_FILE, "CF候选")
 
 # 三振状态：{endpoint "host:port": 连续测活失败轮数}，由工作流随批提交持久化
 STRIKES_FILE = pathlib.Path(__file__).resolve().parent / "dead_strikes.json"
@@ -473,6 +481,37 @@ def cf_swap(selected):
     print(f"CF优选换入：{swapped} 个节点")
     return out, swapped
 
+CF_FRONTED_CAP = 300
+
+def _is_cf_fronted(u):
+    """True if u is a CF-fronted node, identified exactly the way cf_swap
+    identifies swap-eligible nodes (CF anycast server, or domain + ws/grpc + TLS)."""
+    try:
+        return _cf_swappable(u) is not None
+    except Exception:
+        return False
+
+def enforce_cf_cap(selected, cand_uris):
+    """Jhon's cap (2026-12-06): CF-fronted nodes in the final batch must not
+    exceed 300 in total (cf_swap results + CF candidates + any other CF-host
+    nodes). If the cap would be exceeded, trim CF candidates last-in-first-out
+    (they were pinned last). Returns (selected, cf_total_after, trimmed)."""
+    total = sum(1 for u in selected if _is_cf_fronted(u))
+    if total <= CF_FRONTED_CAP:
+        return selected, total, 0
+    cand_set = set(cand_uris)
+    out = list(selected)
+    trimmed = 0
+    i = len(out) - 1
+    while total > CF_FRONTED_CAP and i >= 0:
+        if out[i] in cand_set and _is_cf_fronted(out[i]):
+            del out[i]
+            total -= 1
+            trimmed += 1
+        i -= 1
+    print(f"CF优选上限：CF 节点总数超过 {CF_FRONTED_CAP}，已按后进先出裁剪 CF候选 {trimmed} 个，现 CF 总数 {total}")
+    return out, total, trimmed
+
 def tcp_probe(uris):
     """TCP-probe a URI list from the Action runner (unrestricted egress).
     Returns {hostport: ms or None}. Note: runner is outside China, so this
@@ -666,7 +705,11 @@ def main():
     print(f"住宅候选并入候选池：新增 {len(_new_cands)} 条（候选共 {len(RES_CANDIDATES)} 条）")
     _new_tg=[u for u in TG_CANDIDATES if u not in _safe_set]
     safe.extend(_new_tg)
+    _safe_set.update(_new_tg)
     print(f"TG候选并入候选池：新增 {len(_new_tg)} 条（候选共 {len(TG_CANDIDATES)} 条）")
+    _new_cf=[u for u in CF_CANDIDATES if u not in _safe_set]
+    safe.extend(_new_cf)
+    print(f"CF候选并入候选池：新增 {len(_new_cf)} 条（候选共 {len(CF_CANDIDATES)} 条）")
     by=collections.defaultdict(list)
     for u in safe: by[u.split("://")[0]].append(u)
     alloc={"vless":355,"ss":291,"vmess":83,"hysteria2":15,"trojan":6}
@@ -689,11 +732,13 @@ def main():
     print(f"Residential pinning: kept {res_kept}/4, missing {res_missing}")
     selected, cf_swapped = cf_swap(selected)
     test_summary, test_results = tcp_test(selected)
-    selected, dropped_n, topped_n, cand_stats, retired_n = drop_dead_and_topup(selected, safe, test_results, [("住宅候选", RES_CANDIDATES, RES_CAND_SET, CANDIDATES_FILE), ("TG候选", TG_CANDIDATES, TG_CAND_SET, TG_CANDIDATES_FILE)])
+    selected, dropped_n, topped_n, cand_stats, retired_n = drop_dead_and_topup(selected, safe, test_results, [("住宅候选", RES_CANDIDATES, RES_CAND_SET, CANDIDATES_FILE), ("TG候选", TG_CANDIDATES, TG_CAND_SET, TG_CANDIDATES_FILE), ("CF候选", CF_CANDIDATES, CF_CAND_SET, CF_CANDIDATES_FILE)])
+    selected, cf_total_n, cf_trimmed_n = enforce_cf_cap(selected, CF_CANDIDATES)
     test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"
     for _label, _t, _a, _i in cand_stats:
         test_summary += f"；{_label} {_t} 个，测活通 {_a} 个，已纳入 {_i} 个"
     test_summary += f"；三振扔掉 {retired_n} 个"
+    test_summary += f"；CF优选总数 {cf_total_n}/300" + (f"（超限裁剪 CF候选 {cf_trimmed_n} 个）" if cf_trimmed_n else "")
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
