@@ -22,11 +22,20 @@ devices are not one environment, and the Action's remote tests are
 remote_only reference, never a device verdict. After the batch is finalized,
 three extra outputs are emitted from the SAME batch: desktop-mihomo.yaml
 (identical rendering to clash.yaml), v2ray-device.txt (identical content to
-v2ray-base64.txt), and iphone-shadowrocket.txt — the batch minus endpoints
-the iPhone probe file records as iphone_failed or regional_unavailable
-(exclusion model chosen by Jhon: only confirmed iPhone failures are removed,
-everything else stays; iPhone Shadowrocket usability is the final priority).
-Probe files missing or malformed are treated as empty and never fail the run.
+v2ray-base64.txt), and iphone-shadowrocket.txt. The iPhone file is a
+SURVIVOR edition (Jhon 2026-12-06, superseding the earlier exclusion model
+— too many batch nodes are dead from his China network): a node is included
+ONLY if it is (a) CF-fronted (same identification as cf_swap), (b) verified
+reachable from real mainland-China exits (scripts/cn_survivors.txt, a
+2026-12-05/06 snapshot, reference-grade), or (c) residential-classified
+(RESIDENTIAL4 or the residential candidates file). Probe exclusions
+(iphone_failed / regional_unavailable) still apply on top. Every included
+node is renamed <类别>｜<国家><NN> (category priority 住宅 > CF优选 > 国内实测；
+country from the static scripts/node_geo.json map, omitted when unknown);
+only the name/fragment changes, connection parameters stay byte-identical.
+All other outputs keep the full batch exactly as before. Probe files and
+the survivor/geo data files missing or malformed are treated as empty and
+never fail the run.
 Three-strike rule (Jhon 2026-12-06): a candidate endpoint that tests dead in 3
 consecutive update cycles is permanently removed from its candidates file — no
 indefinite retention. Strike counts persist in scripts/dead_strikes.json (committed
@@ -198,6 +207,101 @@ def iphone_exclusion_set(probes=None):
         if status in IPHONE_EXCLUDE_STATUSES:
             excluded.add(hp)
     return excluded
+
+# iPhone 幸存者版数据源（Jhon 2026-12-06）：(b) 国内实测端点快照
+# scripts/cn_survivors.txt —— 2026-12-05/06 用真实大陆出口（重庆电信/成都联通/
+# 南京移动等，出口 IP 已核验）TCP 测通的端点，一行一个 host:port，# 为注释。
+# 快照性质：端点会随池子轮换失效，有新的国内实测数据时整表替换。
+CN_SURVIVORS_FILE = pathlib.Path(__file__).resolve().parent / "cn_survivors.txt"
+
+def load_cn_survivors():
+    """Load the CN-egress verified endpoint set. Missing/malformed = empty; never raises."""
+    try:
+        eps = set()
+        for line in CN_SURVIVORS_FILE.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if s and not s.startswith("#"):
+                eps.add(s)
+        print(f"国内实测幸存者加载：{len(eps)} 个端点")
+        return eps
+    except Exception as e:
+        print("国内实测幸存者文件读取失败，按空处理:", e)
+        return set()
+
+CN_SURVIVORS_SET = load_cn_survivors()
+
+# 端点→国家静态映射（scripts/node_geo.json 的 "geo" 字段），仅供 iPhone 输出命名；
+# 来源 residential-review.json + 住宅候选/分类工件（2026-12-06 构建）。缺失/损坏按空处理。
+NODE_GEO_FILE = pathlib.Path(__file__).resolve().parent / "node_geo.json"
+
+def load_node_geo():
+    """Load the endpoint -> Chinese country name map. Never raises."""
+    try:
+        data = json.loads(NODE_GEO_FILE.read_text(encoding="utf-8"))
+        geo = data.get("geo") if isinstance(data, dict) else None
+        if isinstance(geo, dict):
+            m = {str(k): str(v) for k, v in geo.items() if str(k) and str(v)}
+            print(f"节点国家映射加载：{len(m)} 个端点")
+            return m
+        print("node_geo.json 结构异常，按空处理")
+    except Exception as e:
+        print("node_geo.json 读取失败，按空处理:", e)
+    return {}
+
+NODE_GEO = load_node_geo()
+
+def _rename_fragment(u, new_name):
+    """Return u with ONLY its display name replaced by new_name.
+    Non-vmess: the #fragment is replaced (percent-encoded, same convention as
+    the residential tier files). vmess: the name lives in the JSON payload's
+    "ps" field — set it there; every other payload field is preserved.
+    On any parse failure the original URI is returned unchanged."""
+    p = urllib.parse.urlparse(u)
+    if p.scheme == "vmess":
+        try:
+            data = json.loads(base64.b64decode(p.netloc + "=" * (-len(p.netloc) % 4)).decode())
+            data["ps"] = new_name
+            body = base64.b64encode(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()).decode()
+            return "vmess://" + body
+        except Exception:
+            return u
+    quoted = urllib.parse.quote(new_name, safe="")
+    if "#" in u:
+        return u.split("#", 1)[0] + "#" + quoted
+    return u + "#" + quoted
+
+def build_iphone_survivor(selected, excluded_eps):
+    """Build the survivor-edition iPhone output from the finalized batch.
+    Inclusion (Jhon 2026-12-06): (a) CF-fronted, (b) CN-egress verified,
+    (c) residential-classified (RESIDENTIAL4 or residential candidates).
+    Probe exclusions apply on top. Category priority: 住宅 > CF优选 > 国内实测.
+    Returns (renamed_uris, counts_by_category, probe_excluded_among_eligible)."""
+    res_eps = RES4_SET | RES_CAND_SET
+    counters = collections.Counter()
+    counts = {"住宅": 0, "CF优选": 0, "国内实测": 0}
+    out = []
+    excluded_n = 0
+    for u in selected:
+        hp = hostport(u)
+        if hp is not None and hp in res_eps:
+            cat = "住宅"
+        elif _is_cf_fronted(u):
+            cat = "CF优选"
+        elif hp is not None and hp in CN_SURVIVORS_SET:
+            cat = "国内实测"
+        else:
+            continue
+        if hp is not None and hp in excluded_eps:
+            excluded_n += 1
+            continue
+        country = NODE_GEO.get(hp) if hp else None
+        key = (cat, country or "")
+        counters[key] += 1
+        nn = f"{counters[key]:02d}"
+        name = f"{cat}｜{country}{nn}" if country else f"{cat}｜{nn}"
+        out.append(_rename_fragment(u, name))
+        counts[cat] += 1
+    return out, counts, excluded_n
 
 # 三振状态：{endpoint "host:port": 连续测活失败轮数}，由工作流随批提交持久化
 STRIKES_FILE = pathlib.Path(__file__).resolve().parent / "dead_strikes.json"
@@ -790,11 +894,11 @@ def main():
         test_summary += f"；{_label} {_t} 个，测活通 {_a} 个，已纳入 {_i} 个"
     test_summary += f"；三振扔掉 {retired_n} 个"
     test_summary += f"；CF优选总数 {cf_total_n}/300" + (f"（超限裁剪 CF候选 {cf_trimmed_n} 个）" if cf_trimmed_n else "")
-    # 设备矩阵：批次定版后，按 iPhone 探针记录剔除确认失败/地区不可用的端点，生成 iPhone 输出
+    # 设备矩阵：批次定版后生成 iPhone 幸存者版（住宅/CF优选/国内实测三类，探针剔除叠加）
+    # 日志口径：剔除数 = 本可入选幸存者版、但被 iPhone 探针记录（确认失败/地区不可用）挡掉的节点数
     iphone_excluded_eps = iphone_exclusion_set()
-    iphone_selected = [u for u in selected if hostport(u) not in iphone_excluded_eps]
-    iphone_excluded_n = len(selected) - len(iphone_selected)
-    test_summary += f"；iPhone输出 {len(iphone_selected)} 个（剔除 {iphone_excluded_n} 个）"
+    iphone_selected, iphone_cat_counts, iphone_excluded_n = build_iphone_survivor(selected, iphone_excluded_eps)
+    test_summary += f"；iPhone输出 {len(iphone_selected)} 个（住宅 {iphone_cat_counts['住宅']}/CF优选 {iphone_cat_counts['CF优选']}/国内实测 {iphone_cat_counts['国内实测']}，剔除 {iphone_excluded_n} 个）"
     # reuse generation: write uris to a temp file and import gen logic inline via exec of local gen? Instead generate here using the same code as gen200.py simplified by calling the repo's generation through a local file if present, else inline minimal
     # Inline generation (Clash YAML + v2ray base64 + all.txt + verified/raw + REDLIST)
     proxies=[]; names=[]
