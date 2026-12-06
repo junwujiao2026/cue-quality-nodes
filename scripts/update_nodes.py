@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Action version: fetch Au1rxx + free18 + NodesRadar Trojan, dedup safe-first,
+"""GitHub Action version: fetch Au1rxx + free18 + NodesRadar + looomix + zixf, dedup safe-first,
 pick 750 safe nodes (VLESS 355, SS 291, VMess 83, Hy2 15, Trojan 6), regenerate subscriptions.
 S/A pinning: the 54 screened-good endpoints from Issue #1 are kept whenever still available
 (fresh pull first, else the current all.txt in this checkout).
@@ -14,9 +14,13 @@ candidates; both files form one merged candidate pool with per-file endpoint set
 CF candidates: scripts/cf_candidates.txt (16 VLESS nodes from Jhon's public Cloudflare
 account edgetunnel, musetest.kdns.fr, added 2026-12-06) gets exactly the same treatment
 again.
-LX candidates: scripts/looomix_candidates.txt (300 new safe URIs vetted 2026-12-06
-from looomix/Node-Configs configs/protocols/AllProtocols.txt, a source Jhon supplied)
-gets exactly the same treatment again.
+Live sources (Jhon's standing rule, 2026-12-06): a vetted source is fetched fresh
+every round and goes through the same fetch -> safety-screen -> dedup -> liveness
+test -> re-screen pipeline as the original sources. looomix/Node-Configs
+(configs/protocols/AllProtocols.txt, plain URI list) was briefly a static
+candidate group and was converted to a live source the same day;
+chenzhihan1751-cyber/node-sub-zixf (sub/base64.txt, base64 container) was added
+as a live source directly.
 CF cap (Jhon 2026-12-06): CF-fronted nodes in the final batch — identified the
 same way cf_swap identifies them — must never exceed 300 in total; if they would, CF
 candidates are trimmed last-in-first-out until within the cap.
@@ -61,6 +65,8 @@ SOURCES = [
     "https://raw.githubusercontent.com/free18/v2ray/main/v.txt",
     "https://radarhub.top/by-protocol/trojan.txt",
     "https://radarhub.top/v2ray.txt",
+    "https://raw.githubusercontent.com/looomix/Node-Configs/main/configs/protocols/AllProtocols.txt",
+    "https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt",
 ]
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -132,11 +138,9 @@ def hostport(u):
 # 候选文件（每轮并入候选池测活，通的锁定纳入，死的留文件下轮重测）：
 # 住宅候选（境外，2026-12-06 分类确认）+ TG候选（Telegram 公开频道 top150，2026-12-06）
 # + CF候选（公共 Cloudflare 账号 edgetunnel 节点，2026-12-06）
-# + LX候选（looomix/Node-Configs 公开聚合源，Jhon 提供、2026-12-06 审查接入）
 CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "residential_candidates.txt"
 TG_CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "telegram_candidates.txt"
 CF_CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "cf_candidates.txt"
-LX_CANDIDATES_FILE = pathlib.Path(__file__).resolve().parent / "looomix_candidates.txt"
 
 def load_candidates_file(path, label):
     """Load a candidates file (one URI per line, # comments).
@@ -173,7 +177,6 @@ def load_residential_candidates():
 RES_CANDIDATES, RES_CAND_SET = load_residential_candidates()
 TG_CANDIDATES, TG_CAND_SET = load_candidates_file(TG_CANDIDATES_FILE, "TG候选")
 CF_CANDIDATES, CF_CAND_SET = load_candidates_file(CF_CANDIDATES_FILE, "CF候选")
-LX_CANDIDATES, LX_CAND_SET = load_candidates_file(LX_CANDIDATES_FILE, "LX候选")
 
 # 设备矩阵探针（Jhon 2026-12-06）：probe/*.json 按设备分别保存实测记录
 # （电脑 Mihomo / iPhone 小火箭 / V2Ray 设备），三种环境不混用；Action 的远程
@@ -873,9 +876,6 @@ def main():
     safe.extend(_new_cf)
     _safe_set.update(_new_cf)
     print(f"CF候选并入候选池：新增 {len(_new_cf)} 条（候选共 {len(CF_CANDIDATES)} 条）")
-    _new_lx=[u for u in LX_CANDIDATES if u not in _safe_set]
-    safe.extend(_new_lx)
-    print(f"LX候选并入候选池：新增 {len(_new_lx)} 条（候选共 {len(LX_CANDIDATES)} 条）")
     by=collections.defaultdict(list)
     for u in safe: by[u.split("://")[0]].append(u)
     alloc={"vless":355,"ss":291,"vmess":83,"hysteria2":15,"trojan":6}
@@ -898,7 +898,7 @@ def main():
     print(f"Residential pinning: kept {res_kept}/4, missing {res_missing}")
     selected, cf_swapped = cf_swap(selected)
     test_summary, test_results = tcp_test(selected)
-    selected, dropped_n, topped_n, cand_stats, retired_n = drop_dead_and_topup(selected, safe, test_results, [("住宅候选", RES_CANDIDATES, RES_CAND_SET, CANDIDATES_FILE), ("TG候选", TG_CANDIDATES, TG_CAND_SET, TG_CANDIDATES_FILE), ("CF候选", CF_CANDIDATES, CF_CAND_SET, CF_CANDIDATES_FILE), ("LX候选", LX_CANDIDATES, LX_CAND_SET, LX_CANDIDATES_FILE)])
+    selected, dropped_n, topped_n, cand_stats, retired_n = drop_dead_and_topup(selected, safe, test_results, [("住宅候选", RES_CANDIDATES, RES_CAND_SET, CANDIDATES_FILE), ("TG候选", TG_CANDIDATES, TG_CAND_SET, TG_CANDIDATES_FILE), ("CF候选", CF_CANDIDATES, CF_CAND_SET, CF_CANDIDATES_FILE)])
     selected, cf_total_n, cf_trimmed_n = enforce_cf_cap(selected, CF_CANDIDATES)
     test_summary += f"；已剔除死节点 {dropped_n} 个，补入测活通过 {topped_n} 个，最终 {len(selected)} 个"
     for _label, _t, _a, _i in cand_stats:
@@ -990,7 +990,7 @@ def main():
     # 桌面 Mihomo / V2Ray 设备暂无独立实测数据：输出同一批，内容与 clash.yaml / v2ray-base64.txt 完全一致
     (REPO/"desktop-mihomo.yaml").write_bytes((REPO/"clash.yaml").read_bytes())
     (REPO/"v2ray-device.txt").write_bytes((REPO/"v2ray-base64.txt").read_bytes())
-    header=f"节点池（{len(selected)}个安全节点）- 来源：Au1rxx + free18 + NodesRadar Trojan\n更新频率：每 12 小时，由 GitHub Action 自动更新\n提醒：免费公开节点随时失效，不要用它登录网银、支付、主邮箱等重要账号。\n\n"
+    header=f"节点池（{len(selected)}个安全节点）- 来源：Au1rxx + free18 + NodesRadar Trojan + looomix + zixf\n更新频率：每 12 小时，由 GitHub Action 自动更新\n提醒：免费公开节点随时失效，不要用它登录网银、支付、主邮箱等重要账号。\n\n"
     with open(REPO/"verified.txt","w",encoding="utf-8") as f:
         f.write(header)
         for idx,u in enumerate(selected,1): f.write(f"{idx}. {u}\n\n")
@@ -998,7 +998,7 @@ def main():
         f.write(header)
         for u in selected: f.write(f"{u}\n")
     now=datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54，住宅节点 {res_kept}/4，CF优选换入 {cf_swapped} 个）；{test_summary} | Au1rxx + free18 + NodesRadar Trojan + BestCF优选 | - |\n")
+    with open(REPO/"log.md","a",encoding="utf-8") as f: f.write(f"| {now} | GitHub Action 定时更新 {len(selected)} 个安全节点（保留 S/A 好节点 {kept}/54，住宅节点 {res_kept}/4，CF优选换入 {cf_swapped} 个）；{test_summary} | Au1rxx + free18 + NodesRadar Trojan + looomix + zixf + BestCF优选 | - |\n")
     print(f"done: {len(proxies)} proxies")
 
 if __name__=="__main__": main()
