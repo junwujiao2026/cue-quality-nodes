@@ -1,4 +1,4 @@
-# Telegram 公开频道候选 top150（共 85 条 URI / 79 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
+# Telegram 公开频道候选 top150（共 84 条 URI / 78 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
 trojan://5DBEA857D0AAD6AF2D056DC38500E67E@12.217.32.106:443?security=tls&sni=a7x2a06a22.boredgamings.xyz&alpn=h2#@V2ray_Collector
 vless://7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311@188.114.97.1:443?path=%2Fcdnws&security=tls&encryption=none&insecure=0&host=orc.a56.me&fp=chrome&type=ws&allowInsecure=0&sni=orc.a56.me#
 vless://2ea2719c-23e1-4cde-b192-c8652d55d9e5@141.101.123.232:443?encryption=none&fp=chrome&host=cfnode-11ivy8.pages.dev&path=%2Fws&security=tls&sni=cfnode-11ivy8.pages.dev&type=ws#%F0%9F%9F%A310@oneclickvpnkeys
@@ -46,7 +46,6 @@ vless://ce43f090-5f37-4fce-a14b-aa2652514d6e@79.182.64.156:4443?encryption=none&
 vless://9b02fc4a-f9c1-4012-bb20-fff18b41ccea@es.vilarisvpn.com:443?mode=gun&security=reality&encryption=none&pbk=c316piyXrzqkE8pyYJ53-b7aCOD6jCntt2-My8EqXAE&fp=firefox&type=grpc&serviceName=GunService&sni=es.vilarisvpn.com&sid=f5156a058584490a#
 vless://cebc5f19-18d9-48e6-9029-fb4b04caf393@45.38.143.210:30584?encryption=none&fp=&pbk=2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y&security=reality&sid=67ece882d65d0f1a&sni=m.vk.com&type=tcp#%F0%9F%9F%A391@oneclickvpnkeys
 vless://22ddd10f-c3c9-5f31-a315-1b8928b4a38c@77.83.247.149:443?security=reality&encryption=none&pbk=RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA&host=/%3FTelegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=www.cloudflare.com&sid=1b430b2d#
-vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@83.143.112.79:443?security=reality&encryption=none&pbk=IL8J51YZ8vzSpHXhvBNQUnACZjGKuSYLIDPLH5tZ4BA&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=lesson10.schoolpizorbz.xyz&sid=c9899c71959d69e4#@V2ray_Collector
 vless://012c68c0-8f80-4f42-a6c3-1c30b775c2c1@85.209.129.88:48291?encryption=none&fp=&mode=packet-up&path=%2F&pbk=8KvoPo74Y7G3V5nBsebZaXKyFQCZ7XpyE4gL0PeGB0c&security=reality&sid=ed2356&sni=sub4.newvpnsubscribe.cfd&type=xhttp#%F0%9F%9B%9C93@oneclickvpnkeys
 vless://72ab7729-bf33-4e2a-9f6d-61130d0c3ee3@fdn6.code-academy.ir:8080?security=reality&encryption=none&pbk=tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc&headerType=none&fp=firefox&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=eb11f7630faaaf60#
 vless://918107a6-0f85-4081-b059-9a6cf87fae41@fl.sorixset.ir:443?security=tls&encryption=none&insecure=0&headerType=none&fp=safari&type=tcp&allowInsecure=0&sni=pakar.sorixset.ir#
