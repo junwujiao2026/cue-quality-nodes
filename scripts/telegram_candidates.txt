@@ -1,4 +1,4 @@
-# Telegram 公开频道候选 top150（共 84 条 URI / 78 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
+# Telegram 公开频道候选 top150（共 82 条 URI / 77 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
 trojan://5DBEA857D0AAD6AF2D056DC38500E67E@12.217.32.106:443?security=tls&sni=a7x2a06a22.boredgamings.xyz&alpn=h2#@V2ray_Collector
 vless://7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311@188.114.97.1:443?path=%2Fcdnws&security=tls&encryption=none&insecure=0&host=orc.a56.me&fp=chrome&type=ws&allowInsecure=0&sni=orc.a56.me#
 vless://2ea2719c-23e1-4cde-b192-c8652d55d9e5@141.101.123.232:443?encryption=none&fp=chrome&host=cfnode-11ivy8.pages.dev&path=%2Fws&security=tls&sni=cfnode-11ivy8.pages.dev&type=ws#%F0%9F%9F%A310@oneclickvpnkeys
@@ -37,8 +37,6 @@ vless://cee28e21-51dd-4c60-b652-0b4a633acd5b@mtn.ircf.space:8443?encryption=none
 vless://fe1296e9-8a7f-4fbf-a669-f0c43f833e12@mtn.ircf.space:2083?encryption=none&security=tls&sni=fe1296e9-8a7f-4fbf-a669-f0c43f833e12.jonbandegan.online&type=ws&host=freak.jonbandegan.online&path=%2Fwss51157%3Fed%3D2048#%F0%9F%87%B8%F0%9F%87%AC%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85%20%40FreeV2RAYconfig
 vless://6589c320-db68-43cd-a273-b46299bab355@195.123.226.21:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=gateway.icloud.com&fp=chrome&pbk=rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo&sid=77bb0d07bddbc832&type=tcp&headerType=none#@V2ray_Collector
 vless://eb0bc4e6-1e55-443e-9a69-1902c256f04b@23.227.38.74:2053?fp=chrome&host=kAmRAN03-A130Yz-3.KAMRAn-03.WoRkers.deV&path=%2F%3Fed%3D2560&pcs=4CEA046FA01675E56865841FE5743E102FC822F2C36787860802EC238783FC63&security=tls&sni=kAmRAN03-A130Yz-3.KAMRAn-03.WoRkers.deV&type=ws#
-vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@13.143.239.224:443?security=reality&encryption=none&pbk=IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA&headerType=none&fp=firefox&type=tcp&sni=b555a3t.de17.h1clayd.click&sid=d27691e9594ce748#@V2ray_Collector
-vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@13.143.239.224:443?security=reality&encryption=none&pbk=IVZ-JmJkXnYqO7wRyaQC-fia2pP0Y9gwVbcuuEc7tnA&headerType=none&fp=firefox&type=tcp&sni=b555a3t.de17.h1clayd.click&sid=d27691e9594ce748#
 vless://71b9b927-f2bd-4443-bd61-85518410be69@141.0.187.228:2083?path=%2Fvless-ws&security=tls&encryption=none&insecure=0&fp=firefox&type=ws&allowInsecure=0&sni=speedtestmark.com#
 vless://f7e79ddc-5bf0-4bc3-9506-0120bdca37a2@141.0.187.228:11443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=141.0.187.228&fp=firefox&pbk=GPz7dacpjZ5iHT5pbZfYap1vpyt85mNKV7BVW3R92hE&sid=26ca0f0ba115925d&type=tcp&headerType=none#
 vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@193.3.189.14:443?security=reality&encryption=none&pbk=WAUjpahuVwoBV0yxsKiEUQZC5lm5IGAm7DwRMAo6ogY&headerType=none&fp=firefox&type=tcp&sni=ea3933t.fi1.h1clayd.click&sid=8bb8b79f1b956c75#@V2ray_Collector
