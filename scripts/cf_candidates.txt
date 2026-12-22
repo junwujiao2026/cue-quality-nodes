@@ -1,4 +1,4 @@
-# CF候选（公共 Cloudflare 账号 edgetunnel，musetest.kdns.fr）共 196 条 URI / 196 个端点 — 2026-12-06 地址池扩容至实测 BestCF 优选 IP 200 个（经后台 ADD.txt，原 100 个 + 按实测延迟续加 100 个）；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测；三振规则同其他候选组；全池 CF优选节点总数上限 300
+# CF候选（公共 Cloudflare 账号 edgetunnel，musetest.kdns.fr）共 195 条 URI / 195 个端点 — 2026-12-06 地址池扩容至实测 BestCF 优选 IP 200 个（经后台 ADD.txt，原 100 个 + 按实测延迟续加 100 个）；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测；三振规则同其他候选组；全池 CF优选节点总数上限 300
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@104.17.28.200:443?security=tls&type=ws&host=musetest.kdns.fr&fp=chrome&sni=musetest.kdns.fr&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%891
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@104.17.138.137:443?security=tls&type=ws&host=musetest.pages.dev&fp=chrome&sni=musetest.pages.dev&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%892
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@172.64.159.45:443?security=tls&type=ws&host=musetest.kdns.fr&fp=chrome&sni=musetest.kdns.fr&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%893
@@ -147,7 +147,6 @@ trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@172.67.69.157:443?security=tls&typ
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@2.27.170.209:443?security=tls&type=ws&host=musetest.pages.dev&fp=chrome&sni=musetest.pages.dev&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89148
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@46.8.225.44:443?security=tls&type=ws&host=musetest.kdns.fr&fp=chrome&sni=musetest.kdns.fr&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89149
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@172.67.158.152:443?security=tls&type=ws&host=musetest.kdns.fr&fp=chrome&sni=musetest.kdns.fr&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89151
-trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@43.156.92.214:443?security=tls&type=ws&host=musetest.pages.dev&fp=chrome&sni=musetest.pages.dev&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89152
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@52.187.43.17:443?security=tls&type=ws&host=musetest.kdns.fr&fp=chrome&sni=musetest.kdns.fr&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89153
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@172.65.229.65:443?security=tls&type=ws&host=musetest.pages.dev&fp=chrome&sni=musetest.pages.dev&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89154
 trojan://273e3ba1-ef63-47c1-88db-c368bf1e8736@172.64.189.207:443?security=tls&type=ws&host=musetest.kdns.fr&fp=chrome&sni=musetest.kdns.fr&path=%2F&encryption=none&alpn=#BestCF%E4%BC%98%E9%80%89155
