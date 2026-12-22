@@ -1,4 +1,4 @@
-# Telegram 公开频道候选 top150（共 78 条 URI / 73 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
+# Telegram 公开频道候选 top150（共 77 条 URI / 72 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
 trojan://5DBEA857D0AAD6AF2D056DC38500E67E@12.217.32.106:443?security=tls&sni=a7x2a06a22.boredgamings.xyz&alpn=h2#@V2ray_Collector
 vless://7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311@188.114.97.1:443?path=%2Fcdnws&security=tls&encryption=none&insecure=0&host=orc.a56.me&fp=chrome&type=ws&allowInsecure=0&sni=orc.a56.me#
 vless://2ea2719c-23e1-4cde-b192-c8652d55d9e5@141.101.123.232:443?encryption=none&fp=chrome&host=cfnode-11ivy8.pages.dev&path=%2Fws&security=tls&sni=cfnode-11ivy8.pages.dev&type=ws#%F0%9F%9F%A310@oneclickvpnkeys
@@ -52,7 +52,6 @@ vless://72ab7729-bf33-4e2a-9f6d-61130d0c3ee3@ona.cryo-networks.com:443?security=
 vless://3cdbbb10-e586-4879-c973-3438085baf2c@172.232.53.28:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.speedtest.net&fp=chrome&pbk=m9bHjywCrJazYiaNmqZCpaz6KcWLr2lkezGHpsZtLgk&sid=cd1f34f4&spx=%2F&type=tcp&headerType=none#%F0%9F%87%AB%F0%9F%87%B7%20%D8%AA%D9%84%DA%AF%D8%B1%D8%A7%D9%85%20%40FreeV2RAYconfig
 vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20113?encryption=none&flow=xtls-rprx-vision&fp=&pbk=zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY&security=reality&sid=fcfff30694e4a94b&sni=betmenvpn.store&type=tcp#%F0%9F%9F%A344@oneclickvpnkeys
 vless://ae1c12b0-df98-5f76-9adc-bd3380a3dbbd@83.136.209.155:443?security=reality&encryption=none&pbk=k-TXIgjMubky6NjzIcfENwHNPaR_FlTsufR4Lz1zSAA&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&sni=weather.com&sid=144fe914a10b2e#⚕️
-vless://4f8558ed-4c89-436a-a6f3-a47dcd5a5790@panel.jeprost.ir:2083?fp=chrome&pbk=llKlcNb9vVsBclt6U2Q9hhTln9jYZGuqW9-fM3s7yX8&security=reality&sid=05de48de0dc9&sni=www.samsung.com&spx=%2F0830946c3c5a3fc&support-x25519mlkem768=true#
 vless://ae1c12b0-df98-5f76-9adc-bd3380a3dbbd@v2ray.x0netbot.net:20302?encryption=none&type=tcp&sni=v2ray.x0netbot.net#
 vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@153.56.229.123:443?security=reality&encryption=none&pbk=57eW6nb0tDjR7IdxW689ovrBwKDjOsy7aXjYA4RdNWU&headerType=none&fp=safari&type=tcp&flow=xtls-rprx-vision&sni=0d0f87t.pl9.h1clayd.click&sid=9735c9b8cc6b0277#
 vless://43add026-128a-47d3-a403-b3875b4638db@177.3.213.177:8444?encryption=none&fp=&pbk=1hJPKCOTjPXm93o2JEeb-dOuFSkCvHj41uKM6yrP32Q&security=reality&serviceName=grpc&sid=bcefc042d39188e0&sni=yastatic.net&type=grpc#%E2%9C%8535@oneclickvpnkeys
