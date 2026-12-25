@@ -1,4 +1,4 @@
-# Telegram 公开频道候选 top150（共 73 条 URI / 68 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
+# Telegram 公开频道候选 top150（共 72 条 URI / 67 个端点，vless 139 / vmess 9 / trojan 2）— 2026-12-06 自 Telegram 公开频道挖掘并按住宅/原生/CF/协议质量排序；自动更新每轮并入候选池测活，测活通过锁定纳入，死候选留在文件中下轮重测
 trojan://5DBEA857D0AAD6AF2D056DC38500E67E@12.217.32.106:443?security=tls&sni=a7x2a06a22.boredgamings.xyz&alpn=h2#@V2ray_Collector
 vless://7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311@188.114.97.1:443?path=%2Fcdnws&security=tls&encryption=none&insecure=0&host=orc.a56.me&fp=chrome&type=ws&allowInsecure=0&sni=orc.a56.me#
 vless://2ea2719c-23e1-4cde-b192-c8652d55d9e5@141.101.123.232:443?encryption=none&fp=chrome&host=cfnode-11ivy8.pages.dev&path=%2Fws&security=tls&sni=cfnode-11ivy8.pages.dev&type=ws#%F0%9F%9F%A310@oneclickvpnkeys
@@ -51,7 +51,6 @@ vless://3cdbbb10-e586-4879-c973-3438085baf2c@172.232.53.28:443?encryption=none&f
 vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20113?encryption=none&flow=xtls-rprx-vision&fp=&pbk=zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY&security=reality&sid=fcfff30694e4a94b&sni=betmenvpn.store&type=tcp#%F0%9F%9F%A344@oneclickvpnkeys
 vless://ae1c12b0-df98-5f76-9adc-bd3380a3dbbd@83.136.209.155:443?security=reality&encryption=none&pbk=k-TXIgjMubky6NjzIcfENwHNPaR_FlTsufR4Lz1zSAA&host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&headerType=none&type=tcp&sni=weather.com&sid=144fe914a10b2e#⚕️
 vless://ae1c12b0-df98-5f76-9adc-bd3380a3dbbd@v2ray.x0netbot.net:20302?encryption=none&type=tcp&sni=v2ray.x0netbot.net#
-vless://e894c08a-fecc-46f5-bf03-c95d0274c79d@153.56.229.123:443?security=reality&encryption=none&pbk=57eW6nb0tDjR7IdxW689ovrBwKDjOsy7aXjYA4RdNWU&headerType=none&fp=safari&type=tcp&flow=xtls-rprx-vision&sni=0d0f87t.pl9.h1clayd.click&sid=9735c9b8cc6b0277#
 vless://26843758-24de-4f76-b5d0-624038e353c4@201.8.71.251:443?encryption=none&fp=&pbk=3wFF83gtIA0sXj-6GGCAa--oQbSr0MVUj0FBc-0QmiE&security=reality&sid=e572b6579ea525d4&sni=71b840t.de7.h1clayd.click&type=tcp#%F0%9F%9B%9C91@oneclickvpnkeys
 vless://109fe686-024c-48cf-8f74-6a8e938a0464@24c-48cf-8-de-d.vitaminp.ir:443?alpn=h2%2Chttp%2F1.1&encryption=none&flow=xtls-rprx-vision&fp=chrome&security=tls&sni=24c-48cf-8-de-d.vitaminp.ir&type=tcp#%E2%9C%8567@oneclickvpnkeys
 vless://5f3e8043-289f-0004-98e1-3d07f30b8140@37.46.199.138:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY&security=reality&sid=1c3e8241a8743df9&sni=brointelengence.com&type=tcp#%E2%9C%8510@oneclickvpnkeys
